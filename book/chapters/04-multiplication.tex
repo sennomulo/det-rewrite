@@ -1,0 +1,405 @@
+\chapter{矩阵乘法、伴随矩阵与逆矩阵}
+\label{chap:4}
+\markboth{第 4 章\enspace 矩阵乘法、伴随矩阵与逆矩阵}{第 4 章\enspace 矩阵乘法、伴随矩阵与逆矩阵}
+
+\begin{questionbox}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+  \item 矩阵乘法为什么按“行乘列”定义？它有哪些运算律？
+  \item 为什么 $\det(BA)=\det B\,\det A$？这一公式怎样把行列式与矩阵乘法连起来？
+  \item 伴随矩阵是什么？当 $\det A\ne0$ 时，怎样用行列式写出 $A^{-1}$？
+\end{enumerate}
+\end{questionbox}
+
+前几章把矩阵当作“数表”，行列式当作“数表的一个数”。这一章第一次让两个矩阵相乘，并证明乘积的行列式等于行列式的乘积。这个定理是行列式理论的中枢：逆矩阵、Cramer 公式以及后面一般线性方程组的理论，都从它长出来。
+
+\section{矩阵的乘积}
+\label{sec:4-1}
+
+\begin{exbox}{exm:4.1}{两个 $2\times2$ 矩阵的乘积}
+设
+\[
+  A=\begin{bmatrix}1&2\\3&4\end{bmatrix},\qquad
+  B=\begin{bmatrix}2&1\\0&-1\end{bmatrix}.
+\]
+按“左矩阵的行点乘右矩阵的列”计算：
+\[
+  AB=\begin{bmatrix}
+    1\cdot2+2\cdot0&1\cdot1+2\cdot(-1)\\
+    3\cdot2+4\cdot0&3\cdot1+4\cdot(-1)
+  \end{bmatrix}
+  =\begin{bmatrix}2&-1\\6&-1\end{bmatrix}.
+\]
+而反过来的乘积
+\[
+  BA=\begin{bmatrix}
+    2\cdot1+1\cdot3&2\cdot2+1\cdot4\\
+    0\cdot1+(-1)\cdot3&0\cdot2+(-1)\cdot4
+  \end{bmatrix}
+  =\begin{bmatrix}5&8\\-3&-4\end{bmatrix}.
+\]
+$AB\ne BA$。所以矩阵乘法有次序，不能随意交换。
+\end{exbox}
+
+\begin{defbox}{def:4.2}{矩阵的乘法}
+设 $A$ 是 $m\times s$ 矩阵，$B$ 是 $s\times n$ 矩阵。$A$ 的列数必须等于 $B$ 的行数，否则不能相乘。定义 $AB$ 为 $m\times n$ 矩阵，其 $(i,j)$-元为
+\[
+  [AB]_{i,j}=\sum_{k=1}^{s}a_{i,k}b_{k,j}
+  =a_{i,1}b_{1,j}+a_{i,2}b_{2,j}+\cdots+a_{i,s}b_{s,j}.
+\]
+也就是说，$[AB]_{i,j}$ 是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列对应相乘再相加。
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+  % A
+  \node[font=\small\bfseries\color{inkindigo}] at (1.6,2.75) {$A$（$m\times s$）};
+  \foreach \r/\c in {1/1,1/2,1/3,2/1,2/2,2/3,3/1,3/2,3/3} {
+    \node[minimum width=9mm,minimum height=9mm,draw=rulegray,fill=cream] at (\c,-\r+2) {};
+  }
+  \foreach \c in {1,2,3} {\fill[teal!18] (\c-0.42,0.58) rectangle (\c+0.42,1.42);}
+  \node[anchor=west,font=\scriptsize] at (3.55,1) {第 $i$ 行};
+  % B
+  \node[font=\small\bfseries\color{inkindigo}] at (7.3,2.75) {$B$（$s\times n$）};
+  \foreach \r/\c in {1/1,1/2,1/3,2/1,2/2,2/3,3/1,3/2,3/3} {
+    \node[minimum width=9mm,minimum height=9mm,draw=rulegray,fill=cream] at (\c+4.2,-\r+2) {};
+  }
+  \foreach \r in {1,2,3} {\fill[amber!18] (4.2+\r-0.42,0.58) rectangle (4.2+\r+0.42,1.42);}
+  \node[anchor=west,font=\scriptsize] at (7.75,1) {第 $j$ 列};
+  % C
+  \node[font=\small\bfseries\color{inkindigo}] at (11.3,2.75) {$AB$（$m\times n$）};
+  \foreach \r/\c in {1/1,1/2,1/3,2/1,2/2,2/3,3/1,3/2,3/3} {
+    \node[minimum width=9mm,minimum height=9mm,draw=rulegray,fill=cream] at (\c+8.0,-\r+2) {};
+  }
+  \fill[coral!22] (10.0-0.42,1-0.42) rectangle (10.0+0.42,1+0.42);
+  \node[font=\scriptsize\bfseries\color{coral}] at (10.0,1) {$c_{ij}$};
+  \node[anchor=west,font=\scriptsize] at (11.75,1) {对应位置};
+  \node[anchor=west,font=\small] at (4.0,-1.15) {$c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{is}b_{sj}$};
+  \node[anchor=west,font=\scriptsize\color{softgray}] at (4.0,-1.85) {左行右列，对应相乘再相加};
+\end{tikzpicture}
+\figcaption{图 4.1（TikZ 绘制）}{矩阵乘法的“行乘列”规则。结果矩阵的 $(i,j)$-元只用到 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列；把行与列对应位置的乘积相加。}
+\label{fig:4.1}
+\end{figure}
+
+\begin{thmbox}{thm:4.3}{矩阵乘法的运算律}
+在以下各式中，假设所出现的乘法与加法都有定义。设 $x$ 是数。则
+\[
+  \begin{aligned}
+    &\text{(1)}\ (AB)C=A(BC), &&\text{(2)}\ (A+D)B=AB+DB,\\
+    &\text{(3)}\ A(B+G)=AB+AG, &&\text{(4)}\ I_mA=A=AI_s,\\
+    &\text{(5)}\ (xA)B=x(AB)=A(xB).
+  \end{aligned}
+\]
+其中 $A$ 是 $m\times s$ 矩阵，$B,G$ 是 $s\times n$ 矩阵，$C$ 是 $n\times p$ 矩阵，$D$ 是 $m\times s$ 矩阵。特别地，方阵与同阶单位矩阵相乘不改变它。
+\end{thmbox}
+
+\begin{proof}
+各条都按定义对每个位置的元验证。以结合律为例，$((AB)C)_{i,j}=\sum_{t=1}^p(AB)_{i,t}c_{t,j}
+=\sum_{t=1}^p\sum_{k=1}^s a_{i,k}b_{k,t}c_{t,j}$。交换有限求和次序得
+$\sum_{k=1}^s a_{i,k}\sum_{t=1}^p b_{k,t}c_{t,j}
+=\sum_{k=1}^s a_{i,k}(BC)_{k,j}=(A(BC))_{i,j}$。
+其余各条同样按定义逐项展开即得。
+\end{proof}
+
+矩阵乘法还有两个“按列看”的公式，它们在证明行列式乘法公式时特别方便。设 $A$ 的列是 $a_1,\dots,a_n$，写成 $A=[a_1,\dots,a_n]$。
+
+\begin{thmbox}{thm:4.4}{矩阵乘法的列视图}
+设 $B$ 是 $s\times m$ 矩阵，$A=[a_1,\dots,a_n]$ 是 $m\times n$ 矩阵，$X$ 是 $n\times1$ 矩阵。则
+\[
+  BA=[Ba_1,Ba_2,\dots,Ba_n],
+  \qquad
+  AX=x_1a_1+x_2a_2+\cdots+x_na_n,
+\]
+其中 $x_j=[X]_{j,1}$。
+\end{thmbox}
+
+\begin{proof}
+$BA$ 的第 $j$ 列的第 $i$ 个元是 $\sum_k b_{i,k}[a_j]_k$，这正是 $Ba_j$ 的第 $i$ 个元。第二式：$AX$ 的第 $i$ 个元是 $\sum_j a_{i,j}x_j$，也就是线性组合 $\sum_j x_j a_j$ 的第 $i$ 个元。
+\end{proof}
+
+\section{乘积的行列式}
+\label{sec:4-2}
+
+\begin{guessbox}{停下来猜一猜：$\det(BA)$ 等于什么？}
+取 \exmref{4.1} 中的 $A,B$。直接算：
+\[
+  \det(AB)=\det\begin{bmatrix}2&-1\\6&-1\end{bmatrix}=2(-1)-(-1)6=4,
+\]
+而
+\[
+  \det A=\det\begin{bmatrix}1&2\\3&4\end{bmatrix}=-2,\qquad
+  \det B=\det\begin{bmatrix}2&1\\0&-1\end{bmatrix}=-2.
+\]
+$\det(AB)=4$ 恰好等于 $\det A\cdot\det B=(-2)(-2)$。你猜对一般方阵也有 $\det(AB)=\det A\det B$ 吗？
+\end{guessbox}
+
+\begin{thmbox}{thm:4.5}{乘积的行列式}
+设 $A,B$ 都是 $n$ 阶方阵。则
+\[
+  \det(BA)=\det B\,\det A.
+\]
+因此也有 $\det(AB)=\det A\,\det B$，且对于正整数 $k$，$\det(A^k)=(\det A)^k$。
+\end{thmbox}
+
+\begin{proof}
+记 $A$ 的列为 $a_1,\dots,a_n$，记 $e_1,\dots,e_n$ 为单位矩阵的列。把每个列 $a_j$ 写成
+\[
+  a_j=\sum_{k=1}^n a_{k,j}e_k.
+\]
+由 \thmref{4.4}，$BA$ 的列为 $Ba_j=\sum_k a_{k,j}Be_k$。对 $n$ 个列依次使用多线性：
+\[
+  \det(BA)
+  =\sum_{1\le k_1,\dots,k_n\le n}
+  a_{k_1,1}\cdots a_{k_n,n}\,
+  \det[Be_{k_1},Be_{k_2},\dots,Be_{k_n}].
+\]
+若 $k_1,\dots,k_n$ 中有重复，则右边矩阵有两列相同，行列式为 $0$。因此只需对 $1,\dots,n$ 的排列 $\sigma$ 求和。此时 $[Be_{\sigma(1)},\dots,Be_{\sigma(n)}]$ 是把 $B$ 的列按 $\sigma$ 重新排列后得到的矩阵；由列的交换性质，其行列式等于 $s(\sigma)\det B$。于是
+\[
+  \det(BA)
+  =\det B\sum_{\sigma\in S_n}s(\sigma)a_{\sigma(1),1}\cdots a_{\sigma(n),n}.
+\]
+由完全展开式（把 $A$ 的转置代入或直接用列形式的展开），右边的和正是 $\det A$。故 $\det(BA)=\det B\det A$。
+
+交换 $A,B$ 的角色得 $\det(AB)=\det A\det B$。反复使用即得 $\det(A^k)=(\det A)^k$。
+\end{proof}
+
+\begin{notebox}{为什么不是 $\det(A+B)$？}
+注意 \thmref{4.5} 只对乘积说话，对加法没有任何断言。$2\times2$ 的例子 $\det(2I_2)=4\ne2=\det I_2+\det I_2$ 已经说明 $\det$ 不是加性的。把 \thmref{4.5} 记成“乘积的行列式等于行列式的乘积”即可，不要推广成对加法的分配律。
+\end{notebox}
+
+\section{伴随矩阵与逆矩阵}
+\label{sec:4-3}
+
+\begin{defbox}{def:4.6}{伴随矩阵}
+设 $A$ 是 $n$ 阶方阵（$n\ge1$）。定义 $A$ 的\textbf{伴随矩阵} $\operatorname{adj}A$ 为 $n$ 阶矩阵，其 $(i,j)$-元为
+\[
+  [\operatorname{adj}A]_{i,j}=(-1)^{j+i}\det A(j|i).
+\]
+注意下标次序：第 $i$ 行第 $j$ 列放的是“删去第 $j$ 行第 $i$ 列”的余子式，也就是 $A$ 的 $(j,i)$ 位置的代数余子式。原书把 $\operatorname{adj}A$ 称为“古伴”（古典伴随阵）。
+\end{defbox}
+
+\begin{thmbox}{thm:4.7}{余子式的正交恒等式与伴随矩阵基本公式}
+设 $A$ 是 $n$ 阶方阵，$n\ge1$。则对任意 $1\le j,k\le n$，
+\[
+  \sum_{l=1}^n(-1)^{l+k}a_{l,j}\det A(l|k)=\det A\,\delta(k,j).
+  \label{eq:4-1}
+\]
+等价地，对任意 $1\le i,k\le n$，
+\[
+  \sum_{s=1}^na_{i,s}(-1)^{k+s}\det A(k|s)=\det A\,\delta(i,k).
+  \label{eq:4-2}
+\]
+因此
+\[
+  \operatorname{adj}(A)\,A=\det A\,I_n=A\,\operatorname{adj}(A).
+  \label{eq:4-3}
+\]
+\end{thmbox}
+
+\begin{proof}
+先证 \eqref{eq:4-1}。当 $k=j$ 时，左边就是按第 $j$ 列展开的公式（\thmref{2.8}），等于 $\det A=\det A\,\delta(j,j)$。
+
+当 $k\ne j$ 时，构造矩阵 $B$：把 $A$ 的第 $k$ 列换成 $A$ 的第 $j$ 列，其余列不变。于是 $B$ 的第 $k$ 列等于第 $j$ 列（因为 $j\ne k$，第 $j$ 列没有被改动），所以 $B$ 有两列相同，$\det B=0$。另一方面，把 $B$ 按第 $k$ 列展开：
+\[
+  0=\det B=\sum_{l=1}^n(-1)^{l+k}[B]_{l,k}\det B(l|k).
+\]
+$[B]_{l,k}=a_{l,j}$；并且删去第 $k$ 列后，$B$ 与 $A$ 剩余的列完全一样，所以 $B(l|k)=A(l|k)$。于是
+\[
+  \sum_{l=1}^n(-1)^{l+k}a_{l,j}\det A(l|k)=0=\det A\,\delta(k,j).
+\]
+这就证明了 \eqref{eq:4-1}。把 \eqref{eq:4-1} 用于 $A^{\mathrm T}$，或者把上面的“列”论证改成“行”，就得到 \eqref{eq:4-2}。
+
+最后，由伴随矩阵的定义，
+\[
+  [\operatorname{adj}(A)A]_{k,j}
+  =\sum_{l=1}^n[\operatorname{adj}A]_{k,l}a_{l,j}
+  =\sum_{l=1}^n(-1)^{l+k}\det A(l|k)a_{l,j}
+  =\det A\,\delta(k,j),
+\]
+所以 $\operatorname{adj}(A)A=\det A\,I_n$。把 \eqref{eq:4-2} 代入 $A\operatorname{adj}(A)$ 的 $(i,k)$-元并逐项比较，同样得到 $A\operatorname{adj}(A)=\det A\,I_n$。
+\end{proof}
+
+\begin{thmbox}{thm:4.8}{逆矩阵的存在与唯一性}
+设 $A$ 是 $n$ 阶方阵。
+
+若 $\det A\ne0$，则 $A$ 可逆，且
+\[
+  A^{-1}=\frac{1}{\det A}\operatorname{adj}(A),
+  \qquad
+  AA^{-1}=A^{-1}A=I_n.
+\]
+逆矩阵若存在，则唯一。
+\end{thmbox}
+
+\begin{proof}
+由 \thmref{4.7}，令 $B=(\det A)^{-1}\operatorname{adj}(A)$，则
+\[
+  BA=\frac{1}{\det A}\operatorname{adj}(A)A=\frac{\det A}{\det A}I_n=I_n,
+  \qquad
+  AB=A\frac{1}{\det A}\operatorname{adj}(A)=I_n.
+\]
+所以 $B$ 是 $A$ 的一个逆矩阵。
+
+若 $C$ 也满足 $CA=I_n$ 且 $AC=I_n$，则
+\[
+  C=C I_n=C(AB)=(CA)B=I_nB=B.
+\]
+所以逆矩阵唯一。
+\end{proof}
+
+\begin{exbox}{exm:4.9}{二阶与三阶的伴随矩阵}
+对二阶矩阵 $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$，各余子式为
+\[
+  \det A(1|1)=d,\quad \det A(1|2)=c,\quad
+  \det A(2|1)=b,\quad \det A(2|2)=a.
+\]
+按 \defref{4.6}，伴随矩阵需要转置位置并带符号。逐项计算：
+\[
+  [\operatorname{adj}A]_{1,1}=(-1)^{1+1}\det A(1|1)=d,\quad
+  [\operatorname{adj}A]_{1,2}=(-1)^{2+1}\det A(2|1)=-b,
+\]
+\[
+  [\operatorname{adj}A]_{2,1}=(-1)^{1+2}\det A(1|2)=-c,\quad
+  [\operatorname{adj}A]_{2,2}=(-1)^{2+2}\det A(2|2)=a.
+\]
+所以
+\[
+  \operatorname{adj}(A)=\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad
+  A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
+\]
+例如 $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ 时 $\det A=-2$，
+\[
+  A^{-1}=-\frac12\begin{bmatrix}4&-2\\-3&1\end{bmatrix}
+  =\begin{bmatrix}-2&1\\3/2&-1/2\end{bmatrix}.
+\]
+三阶情形也可直接验证。例如
+\[
+  U=\begin{bmatrix}1&2&0\\0&1&3\\0&0&1\end{bmatrix}
+\]
+是上三角矩阵，$\det U=1$。它的伴随矩阵可以直接算出：
+\[
+  \operatorname{adj}(U)=
+  \begin{bmatrix}
+    1&-2&6\\ 0&1&-3\\ 0&0&1
+  \end{bmatrix}.
+\]
+直接相乘可验证 $U\operatorname{adj}(U)=I_3$，因此它也等于 $U^{-1}$。这也提醒我们：伴随矩阵的每个元都是一个 $n-1$ 阶行列式，计算它并不比求逆更省事；只有在 $n=2$ 或数值很稀疏时，公式才特别方便。
+\end{exbox}
+
+\begin{warnbox}{错误推理：$(AB)^{-1}=A^{-1}B^{-1}$？}
+“乘积的逆，不就是把每个因子的逆按原来的顺序乘起来吗？”顺着写就是
+\[
+  (AB)^{-1}\stackrel{?}{=}A^{-1}B^{-1}.
+\]
+用 $2\times2$ 矩阵检验。取
+\[
+  A=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+  B=\begin{bmatrix}1&0\\1&1\end{bmatrix}.
+\]
+则 $AB=\begin{bmatrix}2&1\\1&1\end{bmatrix}$，$\det(AB)=1$，所以
+\[
+  (AB)^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}.
+\]
+而
+\[
+  A^{-1}B^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}
+  \begin{bmatrix}1&0\\-1&1\end{bmatrix}
+  =\begin{bmatrix}2&-1\\-1&1\end{bmatrix},
+\]
+与 $(AB)^{-1}$ 不相等。正确的次序是
+\[
+  (AB)^{-1}=B^{-1}A^{-1},
+\]
+因为 $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I$。矩阵乘法不满足交换律，逆矩阵的次序必须反过来。同样，$(AB)^{\mathrm T}=B^{\mathrm T}A^{\mathrm T}$，也是反序。
+\end{warnbox}
+
+\begin{answerbox}{逐条回收章首三问}
+\textbf{1. 矩阵乘法为什么按“行乘列”定义？} 这样定义使 $BA$ 的列恰好是 $B$ 乘 $A$ 的每一列，使 $AX$ 恰好是 $A$ 的列按 $X$ 的系数作线性组合（\thmref{4.4}），并使结合律、分配律成立（\thmref{4.3}）。它来自“先作 $B$ 再作 $A$”的复合。
+
+\medskip
+\textbf{2. 为什么 $\det(BA)=\det B\det A$？} 把 $A$ 的列用单位矩阵的列展开，对 $BA$ 的列使用多线性；有重复下标时因两列相同而为零，剩下的排列项正好给出 $s(\sigma)\det B$ 乘上 $A$ 的完全展开，见 \thmref{4.5}。
+
+\medskip
+\textbf{3. 伴随矩阵与逆矩阵。} $\operatorname{adj}A$ 的第 $(i,j)$ 元是 $(-1)^{i+j}\det A(j|i)$。余子式正交恒等式给出 $\operatorname{adj}(A)A=\det A\,I=A\operatorname{adj}(A)$；当 $\det A\ne0$ 时，$A^{-1}=(\det A)^{-1}\operatorname{adj}A$，且逆矩阵唯一。见 \thmref{4.7}、\thmref{4.8}。
+\end{answerbox}
+
+\exerciseheading{4}
+
+\begin{enumerate}[label=\textbf{4.\arabic*},leftmargin=3.1em,itemsep=0.55em]
+  \item \label{ex:4.1} 设
+  \[
+    A=\begin{bmatrix}1&-1\\2&3\end{bmatrix},\qquad
+    B=\begin{bmatrix}0&4\\-2&1\end{bmatrix}.
+  \]
+  计算 $AB$ 与 $BA$，并说明二者是否相等。
+  \item \label{ex:4.2} 设 $A,B$ 都是 $n$ 阶方阵。若 $A$ 可逆且 $AB=0$，证明 $B=0$。
+  \item \label{ex:4.3} 设 $A$ 是 $m\times s$ 矩阵，$B$ 是 $s\times n$ 矩阵。按元素定义证明 $(AB)^{\mathrm T}=B^{\mathrm T}A^{\mathrm T}$。
+  \item \label{ex:4.4} 设 $A=\begin{bmatrix}2&1\\5&3\end{bmatrix}$。求 $\operatorname{adj}A$、$\det A$ 与 $A^{-1}$，并验证 $AA^{-1}=I_2$。
+  \item \label{ex:4.5} 设 $A,B$ 可逆。证明 $(AB)^{-1}=B^{-1}A^{-1}$，并说明为什么 $(AB)^{-1}\ne A^{-1}B^{-1}$ 一般不对。
+  \item \label{ex:4.6} 设 $A$ 是 $n$ 阶方阵，且 $A^2=A$。证明 $\det A$ 只能等于 $0$ 或 $1$。
+\end{enumerate}
+
+\solutionheading{4}
+
+\solitem{4.1}
+\[
+  AB=\begin{bmatrix}
+    1\cdot0+(-1)(-2)&1\cdot4+(-1)1\\
+    2\cdot0+3(-2)&2\cdot4+3\cdot1
+  \end{bmatrix}
+  =\begin{bmatrix}2&3\\-6&11\end{bmatrix},
+\]
+\[
+  BA=\begin{bmatrix}
+    0\cdot1+4\cdot2&0(-1)+4\cdot3\\
+    (-2)1+1\cdot2&(-2)(-1)+1\cdot3
+  \end{bmatrix}
+  =\begin{bmatrix}8&12\\0&5\end{bmatrix}.
+\]
+$AB\ne BA$，矩阵乘法一般不可交换。
+
+\solitem{4.2}
+因为 $A$ 可逆，$A^{-1}$ 存在。在 $AB=0$ 两边左乘 $A^{-1}$：
+\[
+  B=IB=(A^{-1}A)B=A^{-1}(AB)=A^{-1}0=0.
+\]
+
+\solitem{4.3}
+左边第 $(i,j)$ 个元是 $[AB]_{j,i}=\sum_{k=1}^s a_{j,k}b_{k,i}$。右边 $B^{\mathrm T}A^{\mathrm T}$ 是 $n\times m$ 矩阵，其第 $(i,j)$ 个元是
+\[
+  \sum_{k=1}^s[B^{\mathrm T}]_{i,k}[A^{\mathrm T}]_{k,j}
+  =\sum_{k=1}^s b_{k,i}a_{j,k}
+  =\sum_{k=1}^s a_{j,k}b_{k,i}.
+\]
+两者对每个 $(i,j)$ 相等，故 $(AB)^{\mathrm T}=B^{\mathrm T}A^{\mathrm T}$。
+
+\solitem{4.4}
+$\det A=2\cdot3-1\cdot5=1$。对二阶矩阵，
+\[
+  \operatorname{adj}A=\begin{bmatrix}3&-1\\-5&2\end{bmatrix},\qquad
+  A^{-1}=\frac11\operatorname{adj}A=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}.
+\]
+验证：
+\[
+  AA^{-1}=\begin{bmatrix}2&1\\5&3\end{bmatrix}
+  \begin{bmatrix}3&-1\\-5&2\end{bmatrix}
+  =\begin{bmatrix}6-5&-2+2\\15-15&-5+6\end{bmatrix}
+  =\begin{bmatrix}1&0\\0&1\end{bmatrix}.
+\]
+
+\solitem{4.5}
+直接相乘：
+\[
+  (AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AA^{-1}=I,
+\]
+\[
+  (B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B=I.
+\]
+所以 $(AB)^{-1}=B^{-1}A^{-1}$。反过来写成 $A^{-1}B^{-1}$ 时，一般无法保证 $(AB)(A^{-1}B^{-1})=I$，因为 $B$ 与 $A^{-1}$ 不一定能交换；具体反例见本章中关于 $(AB)^{-1}$ 的错误推理。
+
+\solitem{4.6}
+由 $A^2=A$ 得 $A^2-A=0$，但更方便的是用 $\det$：由 \thmref{4.5}，
+\[
+  (\det A)^2=\det(A^2)=\det A.
+\]
+所以 $\det A$ 满足方程 $t^2=t$，即 $t(t-1)=0$，故 $\det A=0$ 或 $1$。

@@ -1,0 +1,214 @@
+﻿% ---------- Page and fonts ----------
+\raggedbottom
+\usepackage[a4paper,top=24mm,bottom=25mm,left=24mm,right=24mm,headheight=15pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[dvipsnames]{xcolor}
+
+% ---------- Colours ----------
+\definecolor{cream}{HTML}{FBF8F1}
+\definecolor{inkindigo}{HTML}{263468}
+\definecolor{teal}{HTML}{0F6B6B}
+\definecolor{amber}{HTML}{A86400}
+\definecolor{coral}{HTML}{B43B4B}
+\definecolor{lilac}{HTML}{67508C}
+\definecolor{softgray}{HTML}{666666}
+\definecolor{rulegray}{HTML}{C9CED6}
+
+% ---------- Headers and footers ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
+\fancyhead[RE]{\small\itshape\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\color{rulegray}\hrule height 0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Section styling ----------
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\Large\bfseries\color{inkindigo}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{3.1ex plus 0.8ex minus 0.3ex}{1.5ex}
+\titleformat{\subsection}[hang]{\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{2.4ex plus 0.6ex minus 0.2ex}{1.0ex}
+\ctexset{
+  chapter={
+    name={第,章},
+    number=\arabic{chapter},
+    format=\raggedright\huge\bfseries\color{inkindigo},
+    aftername=\quad,
+    beforeskip=6pt,
+    afterskip=24pt
+  }
+}
+
+% ---------- Boxes ----------
+\usepackage[most]{tcolorbox}
+\tcolorboxenvironment{proof}{blanker,breakable,left=0pt,right=0pt,top=0pt,bottom=0pt,before skip=0.6ex,after skip=0.6ex}
+\newtcolorbox{thmbox}[3][]{
+  enhanced,breakable,
+  colback=inkindigo!3,colframe=inkindigo!70!black,
+  coltitle=white,colbacktitle=inkindigo!78!black,
+  fonttitle=\bfseries,boxrule=0.55pt,arc=1.8mm,
+  left=2.2mm,right=2.2mm,top=1.2mm,bottom=1.2mm,
+  title={定理~\refstepcounter{res}\theres\quad #3},
+  before upper={\label{#2}},
+  #1}
+\newtcolorbox{defbox}[3][]{
+  enhanced,breakable,
+  colback=teal!4,colframe=teal!72!black,
+  coltitle=white,colbacktitle=teal!78!black,
+  fonttitle=\bfseries,boxrule=0.55pt,arc=1.8mm,
+  left=2.2mm,right=2.2mm,top=1.2mm,bottom=1.2mm,
+  title={定义~\refstepcounter{res}\theres\quad #3},
+  before upper={\label{#2}},
+  #1}
+\newtcolorbox{lemmabox}[3][]{
+  enhanced,breakable,
+  colback=teal!2,colframe=teal!62!black,
+  coltitle=white,colbacktitle=teal!68!black,
+  fonttitle=\bfseries,boxrule=0.5pt,arc=1.8mm,
+  left=2.2mm,right=2.2mm,top=1.2mm,bottom=1.2mm,
+  title={引理~\refstepcounter{res}\theres\quad #3},
+  before upper={\label{#2}},
+  #1}
+\newtcolorbox{corbox}[3][]{
+  enhanced,breakable,
+  colback=amber!4,colframe=amber!70!black,
+  coltitle=white,colbacktitle=amber!76!black,
+  fonttitle=\bfseries,boxrule=0.5pt,arc=1.8mm,
+  left=2.2mm,right=2.2mm,top=1.2mm,bottom=1.2mm,
+  title={推论~\refstepcounter{res}\theres\quad #3},
+  before upper={\label{#2}},
+  #1}
+\newtcolorbox{exbox}[3][]{
+  enhanced,breakable,
+  colback=cream,colframe=amber!48!black,
+  coltitle=inkindigo,colbacktitle=amber!22,
+  fonttitle=\bfseries,boxrule=0.45pt,arc=1.6mm,
+  left=2.2mm,right=2.2mm,top=1.0mm,bottom=1.0mm,
+  title={例~\refstepcounter{res}\theres\quad #3},
+  before upper={\label{#2}},
+  #1}
+\newtcolorbox{guessbox}[2][]{
+  enhanced,breakable,
+  colback=lilac!5,colframe=lilac!65!black,
+  coltitle=lilac!70!black,colbacktitle=lilac!14,
+  fonttitle=\bfseries,boxrule=0.45pt,arc=1.6mm,
+  left=2.2mm,right=2.2mm,top=1.0mm,bottom=1.0mm,
+  title={#2},#1}
+\newtcolorbox{warnbox}[2][]{
+  enhanced,breakable,
+  colback=coral!4,colframe=coral!68!black,
+  coltitle=white,colbacktitle=coral!72!black,
+  fonttitle=\bfseries,boxrule=0.5pt,arc=1.6mm,
+  left=2.2mm,right=2.2mm,top=1.0mm,bottom=1.0mm,
+  title={#2},#1}
+\newtcolorbox{questionbox}[1][]{
+  enhanced,breakable,
+  colback=inkindigo!3,colframe=inkindigo!42!black,
+  coltitle=inkindigo,colbacktitle=inkindigo!12,
+  fonttitle=\bfseries,boxrule=0.4pt,arc=1.4mm,
+  left=2.2mm,right=2.2mm,top=1.0mm,bottom=1.0mm,
+  title={读完本章，你应当能回答},#1}
+\newtcolorbox{answerbox}[2][]{
+  enhanced,breakable,
+  colback=teal!3,colframe=teal!55!black,
+  coltitle=white,colbacktitle=teal!65!black,
+  fonttitle=\bfseries,boxrule=0.5pt,arc=1.6mm,
+  left=2.2mm,right=2.2mm,top=1.0mm,bottom=1.0mm,
+  title={#2},#1}
+\newtcolorbox{notebox}[2][]{
+  enhanced,breakable,
+  colback=softgray!5,colframe=softgray!55,
+  coltitle=softgray!80!black,colbacktitle=softgray!12,
+  fonttitle=\bfseries,boxrule=0.4pt,arc=1.4mm,
+  left=2.2mm,right=2.2mm,top=0.8mm,bottom=0.8mm,
+  title={#2},#1}
+
+% ---------- TikZ ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,matrix,decorations.pathreplacing,fit,shapes.geometric,backgrounds,patterns,decorations.markings}
+\tikzset{
+  >=Stealth,
+  every picture/.append style={font=\small},
+  boxnode/.style={draw=inkindigo!55,rounded corners=2pt,fill=cream,align=center,inner sep=4pt},
+  arr/.style={->,very thick,inkindigo!70},
+  dashedarr/.style={->,thick,dashed,teal!80},
+  lbl/.style={font=\small\color{softgray}}
+}
+
+% ---------- Lists ----------
+\setlist[itemize]{leftmargin=2em,itemsep=0.15em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=0.15em,topsep=0.3em}
+
+% ---------- Theorem counters and proofs ----------
+\newcounter{res}[chapter]
+\renewcommand{\theres}{\thechapter.\arabic{res}}
+\numberwithin{equation}{chapter}
+\renewcommand{\proofname}{证明}
+\newenvironment{proof}[1][证明]{\par\smallskip\noindent\textbf{\textcolor{inkindigo}{#1.}}\enspace\ignorespaces}{\unskip\nobreak\hfill$\square$\par\smallskip}
+\newcommand{\hint}[1]{\par\vspace{0.2em}\noindent{\small\color{softgray}\textbf{提示：}#1}\par}
+
+% ---------- Reference macros ----------
+\makeatletter
+\newcommand{\anchor}[2]{\phantomsection\def\@currentlabel{#2}\label{#1}}
+\makeatother
+\newcommand{\chapref}[1]{\hyperref[chap:#1]{第~#1~章}}
+\newcommand{\secref}[1]{\hyperref[sec:#1]{§#1}}
+\newcommand{\thmref}[1]{\hyperref[thm:#1]{定理~#1}}
+\newcommand{\defref}[1]{\hyperref[def:#1]{定义~#1}}
+\newcommand{\lemref}[1]{\hyperref[lem:#1]{引理~#1}}
+\newcommand{\corref}[1]{\hyperref[cor:#1]{推论~#1}}
+\newcommand{\exmref}[1]{\hyperref[exm:#1]{例~#1}}
+\newcommand{\exref}[1]{\hyperref[ex:#1]{习题~#1}}
+\newcommand{\solref}[1]{\hyperref[sol:#1]{解答~#1}}
+\newcommand{\figref}[1]{\hyperref[fig:#1]{图~#1}}
+\newcommand{\secrefx}[1]{\hyperref[sec:#1]{§#1}}
+\newcommand{\orig}[1]{\textcolor{softgray}{\small（对应原书 #1）}}
+
+% ---------- Exercise headings ----------
+\newcommand{\exerciseheading}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{习题 #1}%
+  \markboth{习题 #1}{习题 #1}%
+  \section*{习题 #1}%
+  \label{sec:ex:#1}%
+  \noindent\textcolor{softgray}{\small 以下习题只使用本章及此前已经讲过的内容。标有“提示”的题目，可以先看提示，再独立完成。}\par\medskip}
+\newcommand{\solutionheading}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{习题解答 #1}%
+  \markboth{习题解答 #1}{习题解答 #1}%
+  \section*{习题解答 #1}%
+  \label{sec:sol:#1}%
+  \noindent\textcolor{softgray}{\small 以下解答与题目分开排版；每题给出完整推理，而不只是最终答案。}\par\medskip}
+\newcommand{\exitem}[2]{\item \label{ex:#1}\textbf{#1}\quad #2}
+\makeatletter
+\newcommand{\solitem}[1]{%
+  \par\medskip\noindent
+  \phantomsection
+  \def\@currentlabel{#1}%
+  \label{sol:#1}%
+  \textbf{\textcolor{inkindigo}{#1}}\quad}
+\makeatother
+\newcommand{\figcaption}[2]{\par\smallskip\centerline{\parbox{0.88\linewidth}{\centering\small\textbf{#1}\enspace #2}}\par\smallskip}
+
+% ---------- Hyperlinks and PDF ----------
+\usepackage[unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1,breaklinks=true]{hyperref}
+\hypersetup{
+  colorlinks=true,linkcolor=teal,urlcolor=inkindigo,citecolor=teal,
+  linktoc=all,pdfborder={0 0 0},
+  pdftitle={行列式入门（重写本）},
+  pdfauthor={Determinantulo 原著；本版为自然语言重写},
+  pdfsubject={线性代数与行列式入门},
+  pdfkeywords={行列式,矩阵,排列,线性方程组,Binet-Cauchy,Pfaffian}
+}
+\usepackage{bookmark}
+

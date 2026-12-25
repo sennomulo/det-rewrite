@@ -1,0 +1,194 @@
+\chapter{行列式的性质与计算}
+\label{chap:3}
+\markboth{第 3 章\enspace 行列式的性质与计算}{第 3 章\enspace 行列式的性质与计算}
+
+\begin{questionbox}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+  \item 为什么单位矩阵的行列式是 $1$，而三角形矩阵的行列式是对角元之积？
+  \item 哪三条性质完全决定了行列式？
+  \item 交换、倍乘、倍加这三种行变换，各自怎样改变行列式？
+\end{enumerate}
+\end{questionbox}
+
+递归定义适合证明“某个数满足某条性质”，却不适合直接计算一个很大的行列式。这一章把行列式的基本性质整理成三条公理，再反过来证明：只要一个函数满足这三条公理，它就只能是我们定义的那个行列式。这样，以后判断一个式子是不是行列式，或者用行变换简化计算，都有统一的依据。
+
+\section{单位矩阵与三条公理}
+\label{sec:3-1}
+
+\begin{exbox}{exm:3.1}{单位矩阵与三角形矩阵}
+主对角线上全是 $1$、其余位置全是 $0$ 的矩阵叫作单位矩阵：
+\[
+  I_3=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}.
+\]
+由完全展开式，只有恒等排列对应的乘积非零，所以 $\det I_3=1$。更一般地，对角矩阵的行列式等于对角元之积，因此 $n$ 阶单位矩阵的行列式是 $1$。
+
+另一方面，像
+\[
+  U=\begin{bmatrix}2&3&-1\\0&4&5\\0&0&-2\end{bmatrix}
+\]
+这样的上三角矩阵，按 \exmref{2.11} 的观察，行列式等于 $2\cdot4\cdot(-2)=-16$。这两类计算都有一个共同点：它们只需要看“哪些位置可能非零”，而不必把所有排列都列出来。下面把这种“线性”和“遇到重复列就归零”的性质提炼出来。
+\end{exbox}
+
+\begin{defbox}{def:3.2}{$\delta$ 记号与单位矩阵}
+对两个数 $i,j$，定义
+\[
+  \delta(i,j)=
+  \begin{cases}
+    0, & i\ne j,\\
+    1, & i=j.
+  \end{cases}
+\]
+$n$ 阶\textbf{单位矩阵} $I_n$ 是 $n$ 阶方阵，其 $(i,j)$-元为 $\delta(i,j)$。当阶数不必强调时，简记为 $I$。
+\end{defbox}
+
+把矩阵 $A$ 的列记为 $a_1,\dots,a_n$，写成 $A=[a_1,\dots,a_n]$。行列式是关于这 $n$ 个列的“函数”。下面的三条性质是公理式的。
+
+\begin{defbox}{def:3.3}{行列式函数的三条公理}
+设 $f$ 是定义在全体 $n$ 阶方阵上的函数，对每个方阵给一个数。若 $f$ 满足以下三条，就称 $f$ 是一个\textbf{行列式函数}：
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{规范性}：$f(I_n)=1$。
+  \item \textbf{多线性}：固定除第 $j$ 列外的所有列，$f$ 关于第 $j$ 列是线性的。即对任意 $n-1$ 个列 $a_1,\dots,a_{j-1},a_{j+1},\dots,a_n$，任意列 $x,y$ 和数 $s,t$，有
+  \[
+    \begin{aligned}
+      &f[a_1,\dots,a_{j-1},sx+ty,a_{j+1},\dots,a_n]\\
+      &\quad=s\,f[a_1,\dots,a_{j-1},x,a_{j+1},\dots,a_n]\\
+      &\quad\quad+t\,f[a_1,\dots,a_{j-1},y,a_{j+1},\dots,a_n].
+    \end{aligned}
+  \]
+  \item \textbf{交错性}：若两个列相同，则 $f$ 的值为 $0$。
+\end{enumerate}
+\end{defbox}
+
+\begin{guessbox}{停下来猜一猜：递归定义的行列式满足这三条吗？}
+取 $n=2$，记 $f[a,b]=\det[a,b]$。固定第一列 $a$，$f[a,x]$ 关于第二列 $x$ 是线性的吗？若两列相同，即 $a=b$，是否一定有 $f[a,a]=0$？如果这两点都成立，“交错性”与“多线性”就会成为计算行列式最顺手的工具。
+\end{guessbox}
+
+\begin{thmbox}{thm:3.4}{行列式满足三条公理}
+由 \defref{2.6} 定义的 $\det$ 满足 \defref{3.3} 的三条公理。
+
+也就是说：$\det I_n=1$；$\det$ 关于每一列都是线性的；若 $A$ 有两列相同，则 $\det A=0$。
+\end{thmbox}
+
+\begin{proof}
+由完全展开式 \eqref{eq:2-2}，
+\[
+  \det A=\sum_{\sigma\in S_n}s(\sigma)a_{1,\sigma(1)}\cdots a_{n,\sigma(n)}.
+\]
+\textbf{规范性}：当 $A=I_n$ 时，$a_{i,\sigma(i)}=\delta(i,\sigma(i))$。只有恒等排列 $\sigma(i)=i$ 使所有因子为 $1$；其他排列至少有一个因子为 $0$。恒等排列的符号为 $+1$，故 $\det I_n=1$。
+
+\textbf{多线性}：固定除第 $j$ 列外的所有列。在每一项中，第 $j$ 列只通过因子 $a_{i,\sigma(i)}$（其中 $\sigma(i)=j$）出现一次，且该项关于这个因子是一次齐次的。把第 $j$ 列换成 $sx+ty$ 后，对应的因子变成 $s x_i+t y_i$，由乘法分配律，整个和式拆成 $s$ 乘原来把第 $j$ 列取为 $x$ 的和加上 $t$ 乘把第 $j$ 列取为 $y$ 的和。这正是关于第 $j$ 列的多线性。
+
+\textbf{交错性}：设 $A$ 的第 $p$ 列与第 $q$ 列相同，$p<q$。对每个排列 $\sigma$，令 $\sigma'$ 为交换 $\sigma(p)$ 与 $\sigma(q)$ 后得到的排列。因为 $\sigma(p)\ne\sigma(q)$，$\sigma'$ 与 $\sigma$ 不同。由于第 $p,q$ 列相同，$\sigma$ 对应的乘积与 $\sigma'$ 对应的乘积相等，而交换排列中的两个值会改变符号，所以 $s(\sigma')=-s(\sigma)$。映射 $\sigma\mapsto\sigma'$ 把 $S_n$ 分成两两配对，每对的和为 $0$，因此 $\det A=0$。
+\end{proof}
+
+\section{三条公理唯一确定行列式}
+\label{sec:3-2}
+
+现在反过来问：满足 \defref{3.3} 三条公理的函数有多少个？答案出人意料地简单：只有一个。
+
+\begin{thmbox}{thm:3.5}{行列式的公理化刻画}
+设 $f$ 是定义在全体 $n$ 阶方阵上的函数，且 $f$ 满足规范性、多线性、交错性。则对每个 $n$ 阶方阵 $A$，都有
+\[
+  f(A)=\det A.
+\]
+因此，行列式是满足那三条公理的唯一函数。
+\end{thmbox}
+
+\begin{proof}
+记 $e_1,\dots,e_n$ 是单位矩阵 $I_n$ 的 $n$ 个列。$A$ 的每一个列 $a_j$ 都可以写成
+\[
+  a_j=\sum_{k=1}^n a_{k,j}e_k.
+\]
+把 $f(A)=f[a_1,\dots,a_n]$ 逐列使用多线性，得到
+\[
+  f(A)=\sum_{1\le k_1,\dots,k_n\le n}
+  a_{k_1,1}a_{k_2,2}\cdots a_{k_n,n}\,
+  f[e_{k_1},e_{k_2},\dots,e_{k_n}].
+\]
+若某个排列 $(k_1,\dots,k_n)$ 中有两个下标相同，则 $f[e_{k_1},\dots,e_{k_n}]$ 中有两个列相同，由交错性等于 $0$。因此只需对 $k_1,\dots,k_n$ 互不相同的情形求和，也就是对 $1,\dots,n$ 的排列求和。
+
+设 $(k_1,\dots,k_n)$ 是排列。把列 $e_{k_1},\dots,e_{k_n}$ 通过相邻交换变成 $e_1,\dots,e_n$。每次相邻交换使 $f$ 的值变号：因为把两个列 $u,v$ 交换时，由多线性
+\[
+  \begin{aligned}
+    0&=f[\dots,u+v,\dots,u+v,\dots]\\
+     &=f[\dots,u,\dots,u,\dots]+f[\dots,u,\dots,v,\dots]\\
+     &\quad+f[\dots,v,\dots,u,\dots]+f[\dots,v,\dots,v,\dots],
+  \end{aligned}
+\]
+首尾两项为 $0$，故 $f[\dots,u,\dots,v,\dots]=-f[\dots,v,\dots,u,\dots]$。把排列变成自然顺序所需的相邻交换次数的奇偶性就是排列的逆序数 $\tau(k_1,\dots,k_n)$，所以
+\[
+  f[e_{k_1},\dots,e_{k_n}]=(-1)^{\tau(k_1,\dots,k_n)}f[e_1,\dots,e_n]=s(k_1,\dots,k_n),
+\]
+最后一步用了规范性 $f(I_n)=1$。因此
+\[
+  f(A)=\sum_{\sigma\in S_n}s(\sigma)\prod_{j=1}^n a_{\sigma(j),j}.
+\]
+把排列 $\sigma$ 换成它的逆排列 $\tau=\sigma^{-1}$。因为 $s(\tau)=s(\sigma)$，且 $\prod_j a_{\sigma(j),j}=\prod_i a_{i,\tau(i)}$，上式等于 $\sum_\tau s(\tau)\prod_i a_{i,\tau(i)}=\det A$（\thmref{2.9}）。故 $f(A)=\det A$。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=9mm and 14mm, every node/.style={boxnode}]
+  \node (ax1) [draw=teal!70!black,fill=teal!6] {规范性\\$f(I)=1$};
+  \node (ax2) [right=of ax1,draw=teal!70!black,fill=teal!6] {多线性\\逐个展开列};
+  \node (ax3) [right=of ax2,draw=teal!70!black,fill=teal!6] {交错性\\重复列为 $0$};
+  \node (sum) [below=13mm of ax2,draw=inkindigo!65,fill=inkindigo!6] {对排列求和\\$\sum_\sigma s(\sigma)\prod a_{i,\sigma(i)}$};
+  \node (uniq) [below=13mm of sum,draw=amber!70!black,fill=amber!7] {唯一等于 $\det A$};
+  \draw[arr] (ax1.south) -- (sum.north west);
+  \draw[arr] (ax2.south) -- (sum.north);
+  \draw[arr] (ax3.south) -- (sum.north east);
+  \draw[arr] (sum) -- (uniq);
+\end{tikzpicture}
+\figcaption{图 3.1（TikZ 绘制）}{三条公理怎样合力确定行列式。多线性把每列拆成单位向量的组合，交错性删掉有重复下标的项，规范性把剩下的排列项固定为符号 $s(\sigma)$。}
+\label{fig:3.1}
+\end{figure}
+
+\section{转置不变与行版本}
+\label{sec:3-3}
+
+到目前为止，三条公理都是“关于列”的。但矩阵也可以按行来读，行操作往往更符合消元的习惯。转置把行与列互换，因此下一件事就是看转置是否改变行列式。
+
+\begin{thmbox}{thm:3.6}{转置不变性}
+设 $A$ 是 $n$ 阶方阵。则
+\[
+  \det(A^{\mathrm T})=\det A.
+\]
+\end{thmbox}
+
+\begin{proof}
+由完全展开式，
+\[
+  \det(A^{\mathrm T})
+  =\sum_{\sigma\in S_n}s(\sigma)\prod_{i=1}^n [A^{\mathrm T}]_{i,\sigma(i)}
+  =\sum_{\sigma\in S_n}s(\sigma)\prod_{i=1}^n a_{\sigma(i),i}.
+\]
+令 $\tau=\sigma^{-1}$。排列 $\tau$ 与 $\sigma$ 有相同的逆序数：$\sigma$ 中 $p<q$ 且 $\sigma(p)>\sigma(q)$ 的对，与 $\tau$ 中 $u<v$ 且 $\tau(u)>\tau(v)$ 的对一一对应。因此 $s(\tau)=s(\sigma)$。又因为 $\sigma$ 遍历 $S_n$ 时 $\tau$ 也遍历 $S_n$，且 $\prod_i a_{\sigma(i),i}=\prod_j a_{j,\tau(j)}$，所以
+\[
+  \det(A^{\mathrm T})
+  =\sum_{\tau\in S_n}s(\tau)\prod_{j=1}^n a_{j,\tau(j)}
+  =\det A.
+\]
+\end{proof}
+
+把 \thmref{3.6} 用到转置矩阵，就得到关于行的所有对应性质。特别地，按一行展开也成立。
+
+\begin{thmbox}{thm:3.7}{行版本的三条性质与按行展开}
+设 $A$ 是 $n$ 阶方阵，$r_1,\dots,r_n$ 是它的行。
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{关于行多线性}：固定除第 $i$ 行外的所有行，行列式关于第 $i$ 行是线性的。
+  \item \textbf{关于行交错}：若两行相同，则 $\det A=0$。
+  \item \textbf{关于行反称}：交换两行，行列式变号。
+  \item \textbf{按行展开}：对任意 $1\le i\le n$，
+  \[
+    \det A=\sum_{j=1}^n(-1)^{i+j}a_{i,j}\det A(i|j).
+  \]
+\end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+前三题把 \thmref{3.6} 用于 $A^{\mathrm T}$，并把“列”换成“行”：$A^{\mathrm T}$ 的两行相同，就是 $A$ 的两列相同；交换 $A$ 的两行，就是交换 $A^{\mathrm T}$ 的两列。第四题把 \thmref{2.8} 用于 $A^{\mathrm T}$，再把行列式换回 $\det A$；$A^{\mathrm T}$ 删去第 $j$ 行第 $i$ 列所得子式正是 $(A(i|j))^{\mathrm T}$，其行列式等于 $\det A(i|j)$。
+\end{proof}
+
+交换两列变号这一条，在证明唯一性时已经顺手证过。把它与多线性、交错性合起来，就得到行变换与列变换的计算规则。

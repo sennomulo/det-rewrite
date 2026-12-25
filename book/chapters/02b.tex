@@ -1,0 +1,225 @@
+﻿\section{完全展开式与多列展开}
+\label{sec:2-4}
+
+按一列展开已经把 $n$ 阶行列式降为若干个 $n-1$ 阶行列式之和。如果继续对每个余子式降阶，最后会得到许多个乘积。把这些乘积整理起来，就得到行列式的完全展开式。
+
+\begin{thmbox}{thm:2.9}{完全展开式}
+设 $A=(a_{i,j})$ 是 $n$ 阶方阵。则
+\[
+  \det A=\sum_{\sigma\in S_n}s(\sigma)\,a_{1,\sigma(1)}a_{2,\sigma(2)}\cdots a_{n,\sigma(n)},
+  \label{eq:2-2}
+\]
+其中 $S_n$ 是 $1,2,\dots,n$ 的全体排列，$s(\sigma)=s(\sigma(1),\dots,\sigma(n))$ 是排列的符号；当 $\sigma$ 用一行记号写成 $\sigma(1),\dots,\sigma(n)$ 时，它就是该排列的符号。
+\end{thmbox}
+
+\begin{proof}
+对 $n$ 归纳。$n=1$ 时右边只有恒等排列，等于 $a_{1,1}$。设 $n\ge2$，且较小阶的公式已成立。
+
+按最后一列（\thmref{2.8}，取 $j=n$）展开：
+\[
+  \det A=\sum_{i=1}^n(-1)^{i+n}a_{i,n}\det A(i|n).
+\]
+对每个 $n-1$ 阶子式 $A(i|n)$ 使用归纳假设。设 $\tau$ 是其余 $n-1$ 个行号到其余 $n-1$ 个列号的一个双射，则 $A(i|n)$ 的展开项形如
+\[
+  s(\tau)\,a_{1,\tau(1)}\cdots a_{i-1,\tau(i-1)}a_{i+1,\tau(i)}\cdots a_{n,\tau(n-1)}.
+\]
+把所有 $\tau(i)$ 当作“删去 $i$ 后剩下的列号”的排列。现在把 $i$ 放到最后，把各行号保持原顺序，就得到 $1,\dots,n$ 的一个排列 $\sigma$，满足 $\sigma(n)=i$，而 $\sigma$ 的前 $n-1$ 项在删去大于 $i$ 的数并统一减 $1$ 后，正是 $\tau$ 所代表的排列。
+
+核对符号。删去 $\sigma$ 的最后一项 $i$，再把大于 $i$ 的数都减去 $1$，不会改变前 $n-1$ 项之间的逆序关系，因此这 $n-1$ 项的符号就是 $s(\tau)$（这里 $s(\tau)$ 指 $\tau$ 所代表的 $n-1$ 元排列的符号）。而 $\sigma$ 比它多出的逆序对，恰好是 $i$ 与前面那些大于 $i$ 的数组成的对；这样的数共有 $n-i$ 个。因此
+\[
+  s(\sigma)=(-1)^{n-i}s(\tau).
+\]
+另一方面，$(-1)^{i+n}=(-1)^{n-i}$，因为 $i+n$ 与 $n-i$ 相差 $2i$。所以 $A(i|n)$ 展开中的每一项乘上 $(-1)^{i+n}$ 后，符号正好是 $s(\sigma)$。
+
+每个 $\sigma\in S_n$ 由 $i=\sigma(n)$ 与去掉最后一项后的排列唯一确定，故上述求和恰好遍历 $S_n$ 中所有排列，得到 \eqref{eq:2-2}。
+\end{proof}
+
+\begin{thmbox}{thm:2.10}{按多列（多行）展开：Laplace 公式}
+设 $A$ 是 $n$ 阶方阵，$1\le k\le n$。设
+\[
+  I=\{i_1<\cdots<i_k\}\subseteq\{1,\dots,n\}.
+\]
+记 $I^c$ 为 $I$ 在 $\{1,\dots,n\}$ 中的补集，并按从小到大排列。则
+\[
+  \det A
+  =\sum_{\substack{J\subseteq\{1,\dots,n\}\\ |J|=k}}
+    (-1)^{\,i_1+\cdots+i_k+\sum_{j\in J}j}\,
+    \det A[I,J]\;\det A[I^c,J^c].
+  \label{eq:2-3}
+\]
+若固定 $k$ 个列 $J$ 而对 $k$ 个行求和，也有完全相同的公式。
+\end{thmbox}
+
+\begin{proof}
+把 \thmref{2.9} 的完全展开式按如下方式分组：对每个排列 $\sigma\in S_n$，令 $J=\{\sigma(i):i\in I\}$。于是 $\sigma$ 把行集 $I$ 双射到列集 $J$，并把补集 $I^c$ 双射到 $J^c$。当 $J$ 固定时，所有这些 $\sigma$ 对应的项之和正好是 $\det A[I,J]\det A[I^c,J^c]$ 的完全展开，差别只在符号。
+
+剩下的工作是核对符号。把列按下标顺序重新排列，使 $J$ 的列排在前面，$J^c$ 的列排在后面；这需要 $\sum_{j\in J}j-\frac{k(k+1)}2$ 次相邻交换。再把行按下标顺序重新排列，使 $I$ 的行排在前面，需要 $\sum_{i\in I}i-\frac{k(k+1)}2$ 次相邻交换。两次交换的总次数为
+\[
+  \sum_{i\in I}i+\sum_{j\in J}j-k(k+1).
+  \]
+因为 $k(k+1)$ 是偶数，这个数与 $\sum_{i\in I}i+\sum_{j\in J}j$ 同奇偶。交换后，前 $k$ 行只用前 $k$ 列、后 $n-k$ 行只用后 $n-k$ 列；按完全展开分组，其和就是 $\det A[I,J]\det A[I^c,J^c]$。乘上交换带来的符号 $(-1)^{\sum I+\sum J}$，并对所有 $J$ 求和，即得 \eqref{eq:2-3}。对列固定、对行求和的情形完全对称。
+\end{proof}
+
+\begin{exbox}{exm:2.11}{对角矩阵与上三角矩阵}
+设
+\[
+  D=\begin{bmatrix}
+    d_1&0&\cdots&0\\
+    0&d_2&\cdots&0\\
+    \vdots&\vdots&\ddots&\vdots\\
+    0&0&\cdots&d_n
+  \end{bmatrix}.
+\]
+在完全展开式 \eqref{eq:2-2} 中，一项 $a_{1,\sigma(1)}\cdots a_{n,\sigma(n)}$ 要非零，必须每个 $a_{i,\sigma(i)}\ne0$。但第 $i$ 行只有第 $i$ 列的对角元可能非零，所以必须有 $\sigma(i)=i$ 对所有 $i$ 成立，即 $\sigma$ 只能是恒等排列。恒等排列的符号是 $+1$，因此
+\[
+  \det D=d_1d_2\cdots d_n.
+\]
+例如
+\[
+  \begin{vmatrix}2&0&0\\0&-3&0\\0&0&4\end{vmatrix}=2\cdot(-3)\cdot4=-24.
+\]
+同样的观察也适用于上三角矩阵：若 $a_{i,j}=0$ 对所有 $i>j$ 成立，则非零项必须满足 $\sigma(1)\le1$、$\sigma(2)\le2$、……，逐步迫使 $\sigma(i)=i$，所以行列式仍等于对角线元之积。对于下三角矩阵，把这一论证用于它的转置；行列式在转置下不变，于是行列式也等于对角线元之积。
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \r in {1,2,3,4} {
+    \foreach \c in {1,2,3,4} {
+      \node[minimum width=8mm,minimum height=8mm,draw=rulegray,fill=cream] at (\c,-\r) {};
+    }
+  }
+  % selected I={1,2}, J={1,3}
+  \foreach \r/\c in {1/1,1/3,2/1,2/3} {
+    \fill[teal!16] (\c-0.42,-\r-0.42) rectangle (\c+0.42,-\r+0.42);
+    \node[font=\footnotesize] at (\c,-\r) {$a_{\r\c}$};
+  }
+  \foreach \r/\c in {3/2,3/4,4/2,4/4} {
+    \fill[amber!16] (\c-0.42,-\r-0.42) rectangle (\c+0.42,-\r+0.42);
+    \node[font=\footnotesize] at (\c,-\r) {$a_{\r\c}$};
+  }
+  \draw[decorate,decoration={brace,amplitude=3pt},inkindigo!70] (0.45,-0.45) -- (0.45,-2.45);
+  \node[anchor=east,font=\footnotesize\color{inkindigo}] at (0.35,-1.45) {$I=\{1,2\}$};
+  \draw[decorate,decoration={brace,amplitude=3pt},teal!70] (1.5,-0.5) -- (3.4,-0.5);
+  \node[anchor=south,font=\footnotesize\color{teal}] at (2.45,-0.42) {$J=\{1,3\}$};
+  \node[anchor=west,font=\small] at (4.9,-1.1) {绿色块：$A[I,J]$};
+  \node[anchor=west,font=\small] at (4.9,-1.65) {橙色块：$A[I^c,J^c]$};
+  \node[anchor=west,font=\small] at (4.9,-2.2) {符号：$(-1)^{1+2+1+3}=(-1)^7=-1$};
+  \node[anchor=west,font=\small\color{softgray}] at (4.9,-2.9) {同色的行、列必须一起选};
+\end{tikzpicture}
+\figcaption{图 2.3（TikZ 绘制）}{Laplace 公式选取 $I=\{1,2\}$、$J=\{1,3\}$ 时的情形。绿色与橙色两块分别取行列式再相乘；把所有同样大小的列集 $J$ 的情形加起来，就得到原行列式。}
+\label{fig:2.3}
+\end{figure}
+
+\begin{answerbox}{逐条回收章首三问}
+\textbf{1. 矩阵与删行删列。} 矩阵由行数、列数和每个位置的元确定。删去第 $i$ 行与第 $j$ 列得到 $A(i|j)$；删去行集 $I$ 与列集 $J$ 得到 $A(I|J)$；保留行集、列集则得到 $A[I,J]$。见 \defref{2.3}。
+
+\medskip
+\textbf{2. 为什么定义在方阵上、为什么递归？} 行列式是“正方形数表的体积型数值”，只有行数等于列数时才能逐列降阶而保持方阵；递归定义让 $n$ 阶行列式化为若干个带符号的 $n-1$ 阶行列式，最终落到一阶，见 \defref{2.6}。
+
+\medskip
+\textbf{3. 为什么各种展开相等？} 按任意一列展开由 \thmref{2.8} 的归纳证明保证；把所有余子式继续展开就得到完全展开式 \eqref{eq:2-2}；把完全展开式按行集与列集配对分组，就得到多列展开 \eqref{eq:2-3}。
+\end{answerbox}
+
+\exerciseheading{2}
+
+\begin{enumerate}[label=\textbf{2.\arabic*},leftmargin=3.1em,itemsep=0.55em]
+  \item \label{ex:2.1} 设
+  \[
+    A=\begin{bmatrix}2&1&0\\ -1&3&2\\ 4&0&1\end{bmatrix}.
+  \]
+  写出 $A(2|3)$、$A[\{1,3\},\{1,2\}]$，并按第一列展开计算 $\det A$。
+  \item \label{ex:2.2} 计算四阶行列式
+  \[
+    \begin{vmatrix}
+      2&0&0&0\\ 1&3&0&0\\ 4&5&2&0\\ 6&7&8&4
+    \end{vmatrix}.
+  \]
+  \item \label{ex:2.3} 设 $A$ 是 $n$ 阶\textbf{上三角矩阵}，即 $a_{i,j}=0$ 对所有 $i>j$ 成立。用递归定义与归纳法证明 $\det A=a_{1,1}a_{2,2}\cdots a_{n,n}$。
+  \item \label{ex:2.4} 对三阶行列式，直接按第 $2$ 列展开，验证结果与按第 $1$ 列展开相同，并用一般公式说明原因。
+  \item \label{ex:2.5} 设 $A$ 是 $n$ 阶方阵。若 $A$ 有两行相同，能否直接用完全展开式证明 $\det A=0$？若能，请说明如何把项两两配对；若不能，指出困难。
+  \item \label{ex:2.6} 设
+  \[
+    A=\begin{bmatrix}
+      1&2&0&1\\ 0&3&1&0\\ 2&0&1&1\\ 1&1&0&2
+    \end{bmatrix}.
+  \]
+  取 $I=\{1,3\}$，用 \thmref{2.10} 按第 $1,3$ 行展开（对列集 $J$ 求和），验证结果与直接计算 $\det A$ 相同。
+\end{enumerate}
+
+\solutionheading{2}
+
+\solitem{2.1}
+\[
+  A(2|3)=\begin{bmatrix}2&1\\4&0\end{bmatrix},\qquad
+  A[\{1,3\},\{1,2\}]=\begin{bmatrix}2&1\\4&0\end{bmatrix}.
+\]
+按第一列展开：
+\[
+  \begin{aligned}
+    \det A
+    &=2\begin{vmatrix}3&2\\0&1\end{vmatrix}
+      -(-1)\begin{vmatrix}1&0\\0&1\end{vmatrix}
+      +4\begin{vmatrix}1&0\\3&2\end{vmatrix}\\
+    &=2\cdot3+1\cdot1+4\cdot2=6+1+8=15.
+  \end{aligned}
+\]
+
+\solitem{2.2}
+这是下三角矩阵。由完全展开式（或逐次按第一行展开），非零项只能取对角线元之积，因此
+\[
+  \det A=2\cdot3\cdot2\cdot4=48.
+\]
+也可以按第一行展开：第一行只有 $2$ 非零，其余子式又是下三角，继续下去同样得到 $2\cdot3\cdot2\cdot4$。
+
+\solitem{2.3}
+对 $n$ 归纳。$n=1$ 时 $\det[a_{1,1}]=a_{1,1}$。设 $n\ge2$，按第一列展开：
+\[
+  \det A=\sum_{i=1}^n(-1)^{i+1}a_{i,1}\det A(i|1).
+\]
+因为 $A$ 是上三角，$i>1$ 时 $a_{i,1}=0$，所以只剩 $i=1$ 项：
+\[
+  \det A=a_{1,1}\det A(1|1).
+\]
+而 $A(1|1)$ 是 $n-1$ 阶上三角矩阵，对角元为 $a_{2,2},\dots,a_{n,n}$。由归纳假设 $\det A(1|1)=a_{2,2}\cdots a_{n,n}$，故 $\det A=a_{1,1}a_{2,2}\cdots a_{n,n}$。
+
+\solitem{2.4}
+设 $A=(a_{i,j})$ 为三阶。按第 $2$ 列展开：
+\[
+  \det A=-a_{1,2}\begin{vmatrix}a_{21}&a_{23}\\a_{31}&a_{33}\end{vmatrix}
+  +a_{2,2}\begin{vmatrix}a_{11}&a_{13}\\a_{31}&a_{33}\end{vmatrix}
+  -a_{3,2}\begin{vmatrix}a_{11}&a_{13}\\a_{21}&a_{23}\end{vmatrix}.
+\]
+把每个二阶行列式交叉相减后，$a_{1,2}$ 的系数为 $-(a_{21}a_{33}-a_{23}a_{31})=a_{23}a_{31}-a_{21}a_{33}$，它与按第一列展开时 $a_{1,2}$ 的系数相同；对其余两项作同样的比较，系数也分别相同。一般情形正是 \thmref{2.8}：对阶数归纳，展开每个余子式后再合并同类项，所得系数与列号 $j$ 无关。
+
+\solitem{2.5}
+可以直接配对，但需要说明配对为什么不重不漏。设第 $p$ 行与第 $q$ 行相同（$p<q$）。在完全展开式中，一项由排列 $\sigma$ 决定。交换 $\sigma(p)$ 与 $\sigma(q)$ 得到排列 $\sigma'$。因为两行相同，$a_{p,\sigma(p)}a_{q,\sigma(q)}=a_{p,\sigma(q)}a_{q,\sigma(p)}$，所以 $\sigma$ 与 $\sigma'$ 对应的乘积相等；而交换排列中的两个值会改变排列的符号，故 $s(\sigma')=-s(\sigma)$。于是两项相消。映射 $\sigma\mapsto\sigma'$ 是对合的且没有不动点（$\sigma(p)\ne\sigma(q)$），所以所有项恰好两两抵消，$\det A=0$。
+
+\solitem{2.6}
+取 $I=\{1,3\}$，$I^c=\{2,4\}$。按第 $1,3$ 行展开：
+\[
+  \det A=\sum_{|J|=2}(-1)^{1+3+\sum J}\det A[I,J]\det A[I^c,J^c].
+\]
+逐个计算六个列集 $J$：
+\[
+  \begin{array}{c|c|c}
+    J & \det A[I,J] & \det A[I^c,J^c]\\ \hline
+    \{1,2\} & \begin{vmatrix}1&2\\2&0\end{vmatrix}=-4 & \begin{vmatrix}1&0\\0&2\end{vmatrix}=2\\
+    \{1,3\} & \begin{vmatrix}1&0\\2&1\end{vmatrix}=1 & \begin{vmatrix}3&0\\1&2\end{vmatrix}=6\\
+    \{1,4\} & \begin{vmatrix}1&1\\2&1\end{vmatrix}=-1 & \begin{vmatrix}3&1\\1&0\end{vmatrix}=-1\\
+    \{2,3\} & \begin{vmatrix}2&0\\0&1\end{vmatrix}=2 & \begin{vmatrix}0&0\\1&2\end{vmatrix}=0\\
+    \{2,4\} & \begin{vmatrix}2&1\\0&1\end{vmatrix}=2 & \begin{vmatrix}0&1\\1&0\end{vmatrix}=-1\\
+    \{3,4\} & \begin{vmatrix}0&1\\1&1\end{vmatrix}=-1 & \begin{vmatrix}0&3\\1&1\end{vmatrix}=-3
+  \end{array}
+\]
+符号 $(-1)^{4+\sum J}$：$\sum J=3,4,5,5,6,7$，依次为 $-,+,-,-,+,-$。因此
+\[
+  \begin{aligned}
+    \det A
+    &=(-1)(-4)(2)+(+1)(1)(6)+(-1)(-1)(-1)\\
+    &\qquad +(-1)(2)(0)+(+1)(2)(-1)+(-1)(-1)(-3)\\
+    &=8+6-1+0-2-3=8.
+  \end{aligned}
+\]
+直接按第一行展开，同样得到 $\det A=8$，两者一致。
+

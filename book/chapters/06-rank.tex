@@ -1,0 +1,621 @@
+\chapter{一般线性方程组与秩}\label{chap:6}
+\markboth{第 6 章\enspace 一般线性方程组与秩}{第 6 章\enspace 一般线性方程组与秩}
+
+\begin{questionbox}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+  \item 当方程个数 $m$ 与未知数个数 $n$ 不相等时，用什么量来判断方程组是否有解？
+  \item 什么是矩阵的秩？为什么它总是一个确定的非负整数？
+  \item 当方程组有解时，怎样判断解是唯一还是有无穷多个？
+\end{enumerate}
+\end{questionbox}
+
+第 5 章只处理 $m=n$ 的情形，并且用 $\det A$ 是否为零把结论分成两半。可是许多实际问题里方程个数与未知数个数并不相等：约束可能多于未知数，也可能少于未知数。这时没有“$n$ 阶方阵的行列式”可算，需要一个新的量来同时描述系数矩阵和右端项。这个量就是\textbf{秩}。
+
+\section{增广矩阵与秩的定义}\label{sec:6-1}
+
+\begin{exbox}{exm:6.1}{三个方程、两个未知数}
+考虑
+\[
+  \begin{cases}
+    x+2y=1,\\
+    2x+4y=2,\\
+    y=0.
+  \end{cases}
+\]
+前两个方程重复，第三个方程给出 $y=0$，代回第一个得 $x=1$。所以方程组有唯一解 $(1,0)$。
+
+若把右端改成
+\[
+  \begin{cases}
+    x+2y=1,\\
+    2x+4y=0,\\
+    y=0,
+  \end{cases}
+\]
+则由第三个方程 $y=0$，第一个要求 $x=1$，第二个要求 $2x=0$，矛盾，所以无解。
+
+写成矩阵形式，系数矩阵与增广矩阵分别是
+\[
+  A=\begin{bmatrix}1&2\\2&4\\0&1\end{bmatrix},\qquad
+  G=[A|B]=\begin{bmatrix}1&2&b_1\\2&4&b_2\\0&1&b_3\end{bmatrix}.
+\]
+对第一个右端 $B=(1,2,0)^{\mathrm T}$，第三列可以由前两列线性表示；对第二个右端 $B=(1,0,0)^{\mathrm T}$，情况就不同了。要精确说出“不同在哪里”，需要同时观察 $A$ 与 $G$ 的行列式子式。
+\end{exbox}
+
+\begin{guessbox}{停下来猜一猜：秩最大能到多少？}
+一个 $m\times n$ 矩阵的 $p$ 阶子式要选 $p$ 行和 $p$ 列，所以 $p$ 不可能超过 $\min\{m,n\}$。以 \exmref{6.1} 的 $3\times2$ 矩阵为例，你猜它的秩最大是多少？如果所有 $2$ 阶子式都为零，但有一个 $1$ 阶子式不为零，秩是多少？若所有元全为零呢？
+\end{guessbox}
+
+\begin{defbox}{def:6.2}{子式与秩}
+设 $A$ 是 $m\times n$ 矩阵。任取 $p$ 行 $i_1<\cdots<i_p$ 与 $p$ 列 $j_1<\cdots<j_p$，所得 $p$ 阶子阵 $A[\{i_1,\dots,i_p\},\{j_1,\dots,j_p\}]$ 的行列式称为 $A$ 的一个 \textbf{$p$ 阶子式}。约定 $0$ 阶子式的值为 $1$。
+
+若 $A$ 至少有一个 $p$ 阶子式不为零，而所有 $p+1$ 阶子式都为零，则称这个 $p$ 为 $A$ 的\textbf{秩}，记作 $\operatorname{rank}A$。全零矩阵的秩规定为 $0$。
+\end{defbox}
+
+定义里“所有 $p+1$ 阶子式为零”是否足以保证更高阶子式也为零？下面的引理回答这个问题，也保证秩不会因为选不同的 $p$ 而冲突。
+
+\begin{lemmabox}{lem:6.3}{高阶子式自动为零}
+设 $A$ 是 $m\times n$ 矩阵。若 $A$ 没有非零的 $r+1$ 阶子式，则对每个 $s>r$，$A$ 也没有非零的 $s$ 阶子式。
+\end{lemmabox}
+
+\begin{proof}
+对 $s$ 归纳。$s=r+1$ 时就是假设。设 $s\ge r+2$，且所有 $s-1$ 阶子式都为零。任取 $A$ 的一个 $s$ 阶子阵 $H$，按第一列展开：
+\[
+  \det H=\sum_{i=1}^s (-1)^{i+1}h_{i,1}\det H(i|1).
+\]
+每个 $H(i|1)$ 都是 $A$ 的 $s-1$ 阶子式，按归纳假设其行列式为零，所以 $\det H=0$。由于 $H$ 任意，$A$ 没有非零的 $s$ 阶子式。
+\end{proof}
+
+于是，秩可以等价地说成：$A$ 的非零子式的最大阶数；若没有非零子式，秩为 $0$。当然，还要确认这个最大阶数存在且唯一。
+
+\begin{thmbox}{thm:6.4}{秩的存在唯一性}
+每个 $m\times n$ 矩阵 $A$ 都有唯一的秩。它是不超过 $\min\{m,n\}$ 的非负整数。
+\end{thmbox}
+
+\begin{proof}
+因为 $m,n$ 有限，$A$ 的高阶子式只可能在 $0\le p\le\min\{m,n\}$ 中出现。所有子式都是有限多个数，其中要么全为零（此时秩为 $0$），要么有一个最大的 $p$ 使某个 $p$ 阶子式非零。对这个最大的 $p$，所有 $p+1$ 阶子式必然为零，否则会得到更大的非零子式。所以秩存在。
+
+唯一性：若 $r$ 与 $s$ 都满足定义且 $s>r$，由 \lemref{6.3}，没有非零的 $r+1$ 阶子式就推出没有非零的 $s$ 阶子式，这与 $s$ 满足定义矛盾。所以只能 $s=r$。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+  \foreach \r in {1,2,3,4} {
+    \foreach \c in {1,2,3,4} {
+      \node[minimum width=9mm,minimum height=9mm,draw=rulegray,fill=cream] at (\c,-\r) {};
+    }
+  }
+  \foreach \r/\c in {1/2,1/4,3/2,3/4} {
+    \fill[teal!22] (\c-0.45,-\r-0.45) rectangle (\c+0.45,-\r+0.45);
+    \node[font=\scriptsize] at (\c,-\r) {$a_{\r\c}$};
+  }
+  \draw[inkindigo!70,thick,dashed] (1.5,-1.5) rectangle (4.5,-4.5);
+  \node[anchor=west,font=\small] at (5.4,-1.0) {绿色 $2\times2$ 子阵：};
+  \node[anchor=west,font=\small] at (5.4,-1.55) {$\det A[\{1,3\},\{2,4\}]\ne0$};
+  \node[anchor=west,font=\small] at (5.4,-2.25) {虚线 $3\times3$ 子阵：};
+  \node[anchor=west,font=\small] at (5.4,-2.8) {行列式为 $0$};
+  \node[anchor=west,font=\small\color{teal}] at (5.4,-3.55) {此时 $\operatorname{rank}A=2$};
+\end{tikzpicture}
+\figcaption{图 6.1（TikZ 绘制）}{秩是“最大的非零子式的阶数”。图中有一个非零的 $2$ 阶子式，而所有 $3$ 阶子式都为零，所以这个 $4\times4$ 的矩阵秩为 $2$。选取哪些行、哪些列并不影响最大的阶数。}
+\label{fig:6.1}
+\end{figure}
+
+\begin{exbox}{exm:6.5}{几个矩阵的秩}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 零矩阵：没有非零子式，秩为 $0$。
+  \item 非零矩阵：至少有一个元不为零，即有一个非零的 $1$ 阶子式，所以秩至少为 $1$。
+  \item $n$ 阶单位矩阵 $I_n$：$\det I_n=1\ne0$，所以秩为 $n$。
+  \item 设
+  \[
+    A=\begin{bmatrix}1&2&3\\2&4&6\\0&1&1\end{bmatrix}.
+  \]
+  第二行是第一行的 $2$ 倍，所以 $\det A=0$。但由第 $1,3$ 行与第 $1,2$ 列作成的二阶子式
+  \[
+    \begin{vmatrix}1&2\\0&1\end{vmatrix}=1\ne0.
+  \]
+  所以 $\operatorname{rank}A=2$。
+\end{enumerate}
+\end{exbox}
+
+\section{秩与线性方程组的解}\label{sec:6-2}
+
+设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $m\times1$ 矩阵。把 $B$ 接在 $A$ 的右边，得到 $m\times(n+1)$ 矩阵
+\[
+  G=[A|B].
+\]
+称 $G$ 为方程组 $AX=B$ 的\textbf{增广矩阵}。因为 $A$ 是 $G$ 的子阵，$G$ 的非零子式只会比 $A$ 多，不会少，所以
+\[
+  \operatorname{rank}G\ge\operatorname{rank}A.
+\]
+又因为 $G$ 只比 $A$ 多一列，任何 $\operatorname{rank}A+2$ 阶子式必然用到这一列以及至少 $\operatorname{rank}A+1$ 列来自 $A$；把这个子式按增广列展开，它是若干个 $A$ 的 $\operatorname{rank}A+1$ 阶子式的线性组合，因此为零。于是
+\[
+  \operatorname{rank}G\le \operatorname{rank}A+1.
+\]
+所以增广矩阵的秩只有两种可能：与 $A$ 相等，或比 $A$ 大 $1$。下面要证明：相等恰好对应有解，大 $1$ 恰好对应无解。
+
+为了处理“秩相等时一定有解”，需要一个关于分块矩阵行列式的计算工具。
+
+\begin{lemmabox}{lem:6.6}{分块行列式与 Schur 补}
+设 $T$ 是 $r$ 阶可逆方阵，$v$ 是 $r\times1$ 列，$w$ 是 $r\times1$ 列，$c$ 是数。则分块方阵
+\[
+  H=\begin{bmatrix}T&v\\ w^{\mathrm T}&c\end{bmatrix}
+\]
+的行列式为
+\[
+  \det H=\det T\cdot\bigl(c-w^{\mathrm T}T^{-1}v\bigr).
+\]
+\end{lemmabox}
+
+\begin{proof}
+因为 $T$ 可逆，$w^{\mathrm T}T^{-1}$ 是一个 $1\times r$ 行。把 $H$ 的前 $r$ 行分别乘以 $-w^{\mathrm T}T^{-1}$ 的相应分量，再全部加到第 $r+1$ 行。这是若干次倍加行变换，不改变行列式。第 $r+1$ 行的前 $r$ 个元变为
+\[
+  w^{\mathrm T}-w^{\mathrm T}T^{-1}T=w^{\mathrm T}-w^{\mathrm T}=0,
+\]
+最后一个元变为 $c-w^{\mathrm T}T^{-1}v$。于是 $H$ 化为上三角分块矩阵
+\[
+  \begin{bmatrix}T&v\\ 0&c-w^{\mathrm T}T^{-1}v\end{bmatrix},
+\]
+其行列式等于 $\det T\cdot(c-w^{\mathrm T}T^{-1}v)$。
+\end{proof}
+
+\begin{thmbox}{thm:6.7}{齐次方程与解的唯一性}
+设 $A$ 是 $m\times n$ 矩阵，且 $\operatorname{rank}A=r$。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 若 $r<n$，则 $AX=0$ 有非零解；若 $r=n$，则 $AX=0$ 只有零解。
+  \item 若 $AX=B$ 有解，则当 $r=n$ 时解唯一；当 $r<n$ 时解有无穷多个。
+\end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+因为 $\operatorname{rank}A=r$，存在 $r$ 行 $I=\{i_1,\dots,i_r\}$ 与 $r$ 列 $J=\{j_1,\dots,j_r\}$，使 $T=A[I,J]$ 可逆。
+
+(1) 先设 $r<n$。取一列 $k\notin J$。令 $x_k=1$，对其余不在 $J$ 中的下标令 $x_j=0$；再令 $x_J$ 为 $r$ 维列
+\[
+  x_J=-T^{-1}a_k,
+\]
+其中 $a_k$ 是 $A$ 的第 $k$ 列在行 $I$ 上的限制。因为 $x_k=1$，向量 $X=(x_1,\dots,x_n)^{\mathrm T}$ 非零。
+
+对 $I$ 中的行，$AX$ 的相应分量为 $Tx_J+a_k=0$。对不在 $I$ 中的行 $p$，考虑 $(r+1)$ 阶子阵
+\[
+  H=A[I\cup\{p\},\,J\cup\{k\}]
+   =\begin{bmatrix}T&a_k\\ w^{\mathrm T}&a_{p,k}\end{bmatrix},
+\]
+其中 $w$ 是第 $p$ 行在列 $J$ 上的限制。因为 $\operatorname{rank}A=r$，$\det H=0$。由 \lemref{6.6}，
+\[
+  0=\det T\cdot(a_{p,k}-w^{\mathrm T}T^{-1}a_k).
+\]
+$\det T\ne0$，所以 $a_{p,k}=w^{\mathrm T}T^{-1}a_k$。于是第 $p$ 行与 $X$ 的乘积为
+\[
+  w^{\mathrm T}x_J+a_{p,k}
+  =-w^{\mathrm T}T^{-1}a_k+a_{p,k}=0.
+\]
+$p$ 任意，故 $AX=0$。这就得到非零解。
+
+若 $r=n$，则 $J$ 只能是全体列 $\{1,\dots,n\}$，$T=A[I,\{1,\dots,n\}]$ 是 $n$ 阶可逆方阵。若 $AX=0$，只看 $I$ 中的行便得 $TX=0$，左乘 $T^{-1}$ 得 $X=0$。所以只有零解。
+
+(2) 设 $C$ 是 $AX=B$ 的一个解。若 $r<n$，由 (1) 取非零 $D$ 使 $AD=0$。对任意实数 $t$，
+\[
+  A(C+tD)=AC+tAD=B,
+\]
+所以 $C+tD$ 都是解；当 $t$ 不同时这些解互不相同（因为 $D\ne0$），故有无穷多个解。若 $r=n$，设 $C,D$ 都是解，则 $A(C-D)=0$。由 (1) 只有零解，得 $C-D=0$，即 $C=D$。解唯一。
+\end{proof}
+
+现在可以陈述本章的主定理。
+
+\begin{thmbox}{thm:6.8}{增广矩阵的秩判据}
+设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $m\times1$ 矩阵，$G=[A|B]$。记 $r=\operatorname{rank}A$，$s=\operatorname{rank}G$。则 $s=r$ 或 $s=r+1$，并且：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item $AX=B$ 有解，当且仅当 $s=r$；
+  \item $AX=B$ 无解，当且仅当 $s=r+1$；
+  \item 若有解且 $r=n$，则解唯一；
+  \item 若有解且 $r<n$，则有无穷多个解。
+\end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+$s\in\{r,r+1\}$ 已在 \S\ref{sec:6-2} 开头说明。下面证明 (1) 与 (2)，(3)(4) 随后由 \thmref{6.7} 得到。
+
+先设 $AX=B$ 有解，取解 $C$，于是 $B=AC$。若 $s=r+1$，由秩的定义，$G$ 有一个非零的 $r+1$ 阶子式。该子式若不含 $G$ 的最后一列，它就是 $A$ 的 $r+1$ 阶子式，必为零，矛盾。所以它必含最后一列。设这个子式由 $r+1$ 行 $I_0$ 与 $A$ 的 $r$ 列 $J_0$ 连同最后一列组成。其行列式记为 $D$。把最后一列 $B$ 换成 $AC$，按这一列展开并用多线性，$D$ 是若干个形如 $\det A[I_0,J_0\cup\{j\}]$ 的 $r+1$ 阶子式的线性组合。由 $\operatorname{rank}A=r$，这些子式全为零，故 $D=0$，矛盾。因此有解时只能 $s=r$。
+
+反过来，设 $s=r$。取 $A$ 的可逆 $r$ 阶子阵 $T=A[I,J]$。记 $V$ 为 $B$ 在行 $I$ 上的限制。令 $x_J=T^{-1}V$，并令 $x_j=0$ 对所有 $j\notin J$。对 $I$ 中的行，$AX$ 的分量正好是 $Tx_J=V$。对不在 $I$ 中的行 $p$，考虑 $G$ 的 $r+1$ 阶子阵
+\[
+  H=G[I\cup\{p\},\,J\cup\{n+1\}]
+   =\begin{bmatrix}T&V\\ w^{\mathrm T}&b_p\end{bmatrix},
+\]
+其中 $w$ 是第 $p$ 行在列 $J$ 上的限制。因为 $s=r$，$\det H=0$。由 \lemref{6.6}，
+\[
+  0=\det T\cdot(b_p-w^{\mathrm T}T^{-1}V),
+\]
+故 $b_p=w^{\mathrm T}T^{-1}V$。于是第 $p$ 行与 $X$ 的乘积为
+\[
+  w^{\mathrm T}x_J=w^{\mathrm T}T^{-1}V=b_p.
+\]
+$p$ 任意，所以 $AX=B$。这证明了有解当且仅当 $s=r$；无解当且仅当 $s=r+1$。
+
+最后，若有解，由 \thmref{6.7}(2)，$r=n$ 时解唯一，$r<n$ 时解有无穷多个。
+\end{proof}
+
+\begin{warnbox}{错误推理：$\operatorname{rank}A=\operatorname{rank}G$ 就一定有唯一解？}
+“只要系数矩阵与增广矩阵的秩相等，方程组就相容；既然相容，解应该就是唯一的。”前半句是对的，后半句漏掉了列满秩这个条件。
+
+取
+\[
+  A=\begin{bmatrix}1&1\\2&2\end{bmatrix},\qquad
+  B=\begin{bmatrix}2\\4\end{bmatrix},\qquad
+  G=[A|B]=\begin{bmatrix}1&1&2\\2&2&4\end{bmatrix}.
+\]
+$A$ 的非零子式最大只有 $1$ 阶，所以 $\operatorname{rank}A=1$。$G$ 的三列中有两列相同、第一列与第三列成比例，任一 $2$ 阶子式都为零，所以 $\operatorname{rank}G=1$。秩相等，方程组确实有解；但 $x+y=2$ 的解有 $(2,0),(1,1),(0,2)$ 等无穷多个。
+
+错在哪里？定理 \thmref{6.8} 把“有解”和“解唯一”分成两个条件：有解看两个秩是否相等；唯一还要看系数矩阵的秩是否等于未知数个数 $n$。这里 $r=1<n=2$，所以有解但不唯一。正确的说法是：有解 $\iff r=s$；有解且唯一 $\iff r=s=n$；有解且无穷多 $\iff r=s<n$。
+\end{warnbox}
+
+\section{用消元法计算秩与求解}\label{sec:6-3}
+
+按定义计算秩，要检查所有子式，计算量很大。实际计算依靠初等行变换把矩阵化为阶梯形。下一章将用 Binet--Cauchy 公式证明：初等行变换不改变秩（\thmref{7.7}）。这里先给出算法，并用 \thmref{6.8} 解释它的输出。
+
+对一个矩阵作如下三种操作，称为\textbf{初等行变换}：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 交换两行；
+  \item 用非零数乘某一行；
+  \item 把某一行的 $k$ 倍加到另一行。
+\end{enumerate}
+这些操作都不改变 $AX=B$ 的解集：交换与倍乘只是把方程重新排列或整体乘非零数；倍加相当于把一个方程换成它自身的倍数与另一个方程的和，可以反向还原。
+
+把 $G=[A|B]$ 用初等行变换化为\textbf{行阶梯形}：每行第一个非零元（主元）的列号随行数严格增大，主元所在列的下方全为零。设系数部分 $A$ 有 $p$ 个主元，增广列有或没有主元。由 \thmref{7.7}，$p=\operatorname{rank}A$；而 $G$ 的秩等于 $G$ 的主元总数。于是：
+
+\begin{notebox}{消元算法}
+把 $G=[A|B]$ 化为行阶梯形，数主元。
+\begin{itemize}
+  \item 若增广列出现主元（即存在形如 $0=\text{非零数}$ 的行），则 $\operatorname{rank}G=\operatorname{rank}A+1$，方程组无解。
+  \item 若增广列没有主元，则 $\operatorname{rank}G=\operatorname{rank}A=p$，方程组有解。此时：
+  \begin{itemize}
+    \item 若 $p=n$，所有未知数都是主元列对应的变量，解唯一；
+    \item 若 $p<n$，有 $n-p$ 个自由变量，解有无穷多个。
+  \end{itemize}
+\end{itemize}
+\end{notebox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.0cm]
+  % augmented matrix 4x5 echelon inconsistent example
+  \draw[rulegray] (0.0,0.0) rectangle (5.0,3.0);
+  \draw[inkindigo!60,thick] (4.0,0.0) -- (4.0,3.0);
+  \foreach \y in {0.75,1.5,2.25} {\draw[rulegray!55] (0,\y) -- (5.0,\y);}
+  \foreach \x in {1,2,3,4} {\draw[rulegray!55] (\x,0) -- (\x,3);}
+  \node[font=\small] at (0.5,2.62) {$1$};
+  \node[font=\small] at (1.5,2.62) {$*$};
+  \node[font=\small] at (2.5,2.62) {$*$};
+  \node[font=\small] at (3.5,2.62) {$*$};
+  \node[font=\small] at (4.5,2.62) {$*$};
+  \node[font=\small] at (0.5,1.87) {$0$};
+  \node[font=\small] at (1.5,1.87) {$0$};
+  \node[font=\small] at (2.5,1.87) {$1$};
+  \node[font=\small] at (3.5,1.87) {$*$};
+  \node[font=\small] at (4.5,1.87) {$*$};
+  \node[font=\small] at (0.5,1.12) {$0$};
+  \node[font=\small] at (1.5,1.12) {$0$};
+  \node[font=\small] at (2.5,1.12) {$0$};
+  \node[font=\small] at (3.5,1.12) {$0$};
+  \node[font=\small] at (4.5,1.12) {$0$};
+  \node[font=\small] at (0.5,0.37) {$0$};
+  \node[font=\small] at (1.5,0.37) {$0$};
+  \node[font=\small] at (2.5,0.37) {$0$};
+  \node[font=\small] at (3.5,0.37) {$0$};
+  \node[font=\small] at (4.5,0.37) {$1$};
+  \foreach \x/\y in {0.5/2.62,2.5/1.87,4.5/0.37} {
+    \draw[coral,thick] (\x-0.28,\y-0.23) circle (0.25);
+  }
+  \node[anchor=west,font=\small] at (5.55,2.55) {系数部分的主元};
+  \node[anchor=west,font=\small] at (5.55,2.0) {共有 $p=2$ 个};
+  \node[anchor=west,font=\small\color{coral}] at (5.55,1.15) {增广列出现主元};
+  \node[anchor=west,font=\small] at (5.55,0.55) {$\operatorname{rank}G=p+1$：无解};
+  \node[font=\scriptsize\color{softgray}] at (4.5,-0.55) {增广列 $B$};
+\end{tikzpicture}
+\figcaption{图 6.2（TikZ 绘制）}{阶梯形中的增广列主元。若消元后最后一列出现主元，就有一行形如 $0=1$，对应 $\operatorname{rank}G=\operatorname{rank}A+1$，方程组无解。若最后一列没有主元，则两个秩相等，方程组有解。}
+\label{fig:6.2}
+\end{figure}
+
+\begin{exbox}{exm:6.9}{一个三方程四未知数的相容方程组}
+解方程组
+\[
+  \begin{cases}
+    x_1+2x_2+3x_3+x_4=1,\\
+    2x_1+4x_2+6x_3+2x_4=2,\\
+    x_2+x_3+x_4=0.
+  \end{cases}
+\]
+写出增广矩阵并消元。第 $2$ 行减去第 $1$ 行的 $2$ 倍，第 $3$ 行不动：
+\[
+  G=\begin{bmatrix}
+    1&2&3&1&1\\
+    2&4&6&2&2\\
+    0&1&1&1&0
+  \end{bmatrix}
+  \longrightarrow
+  \begin{bmatrix}
+    1&2&3&1&1\\
+    0&0&0&0&0\\
+    0&1&1&1&0
+  \end{bmatrix}.
+\]
+交换第 $2,3$ 行：
+\[
+  \begin{bmatrix}
+    1&2&3&1&1\\
+    0&1&1&1&0\\
+    0&0&0&0&0
+  \end{bmatrix}.
+\]
+系数部分有两个主元，位于第 $1,2$ 列；增广列无主元。因此 $\operatorname{rank}A=\operatorname{rank}G=2<4$，方程组有无穷多解，自由变量为 $x_3,x_4$。
+
+由第二行，$x_2=-x_3-x_4$。由第一行，
+\[
+  x_1=1-2x_2-3x_3-x_4
+     =1-2(-x_3-x_4)-3x_3-x_4
+     =1-x_3+x_4.
+\]
+令 $x_3=s,x_4=t$，全部解为
+\[
+  \begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}
+  =\begin{bmatrix}1-s+t\\-s-t\\s\\t\end{bmatrix}
+  =\begin{bmatrix}1\\0\\0\\0\end{bmatrix}
+  +s\begin{bmatrix}-1\\-1\\1\\0\end{bmatrix}
+  +t\begin{bmatrix}1\\-1\\0\\1\end{bmatrix},
+  \qquad s,t\in\mathbb R.
+\]
+这里有两个自由参数，正对应 $n-r=4-2=2$。
+\end{exbox}
+
+\begin{exbox}{exm:6.10}{一个无解方程组}
+解
+\[
+  \begin{cases}
+    x+2y=1,\\
+    2x+4y=0,\\
+    y=0.
+  \end{cases}
+\]
+增广矩阵为
+\[
+  \begin{bmatrix}
+    1&2&1\\
+    2&4&0\\
+    0&1&0
+  \end{bmatrix}.
+\]
+第 $2$ 行减去第 $1$ 行的 $2$ 倍：
+\[
+  \begin{bmatrix}
+    1&2&1\\
+    0&0&-2\\
+    0&1&0
+  \end{bmatrix}
+  \longrightarrow
+  \begin{bmatrix}
+    1&2&1\\
+    0&1&0\\
+    0&0&-2
+  \end{bmatrix}.
+\]
+系数部分有两个主元（第 $1,2$ 列），增广列还有一个主元，所以 $\operatorname{rank}A=2$，$\operatorname{rank}G=3$。由 \thmref{6.8}，方程组无解。这也可以直接看出：第 $2$ 行化为 $0=-2$。
+\end{exbox}
+
+前面的例子都用消元法具体求解。最后把原书 §1.28 的定量结论写成一般形式：只要知道系数矩阵的一个非零 $r$ 阶子式，就可以把其余变量当作自由变量，用 Cramer 公式解出对应的 $r$ 个变量。
+
+\begin{thmbox}{thm:6.11}{有解时全部解的定量表示}
+设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $m\times1$ 矩阵，$AX=B$ 有解，$r=\operatorname{rank}A$。取行集 $I$、列集 $J$，使 $|I|=|J|=r$ 且 $T=A[I,J]$ 可逆。记 $J^c=\{1,\dots,n\}\setminus J$，
+\[
+  C=A[I,J^c],\qquad V=B[I,\{1\}].
+\]
+则：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 对任意给定的 $(n-r)\times1$ 矩阵 $x_{J^c}$，令
+  \[
+    x_J=T^{-1}\bigl(V-Cx_{J^c}\bigr),
+  \]
+  并把 $x_J$ 与 $x_{J^c}$ 的分量按原下标放回，所得的 $X$ 是 $AX=B$ 的一个解。
+  \item 反过来，$AX=B$ 的每个解都能由某个 $x_{J^c}$ 按上述公式得到。特别地，解由 $n-r$ 个自由参数决定；当 $r=n$ 时没有自由参数，解唯一。
+\end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+在 \thmref{6.7} 的证明中已经看到：对每个不在 $I$ 中的行号 $p$，$A$ 的第 $p$ 行等于 $w^{\mathrm T}T^{-1}$ 乘 $A$ 的 $I$ 行，其中 $w$ 是第 $p$ 行在列 $J$ 上的限制。因为 $AX=B$ 有解，取任一解 $X_0$，对第 $p$ 行有
+\[
+  b_p=A_{p,*}X_0=w^{\mathrm T}T^{-1}A[I,\{1,\dots,n\}]X_0
+      =w^{\mathrm T}T^{-1}V.
+\]
+
+(1) 设 $X$ 由公式给出。只看 $I$ 中的行，$AX$ 的相应分量为
+\[
+  T x_J+Cx_{J^c}=T\,T^{-1}(V-Cx_{J^c})+Cx_{J^c}=V,
+\]
+所以这些行满足方程。对 $p\notin I$，再用上面的行关系：
+\[
+  (AX)_p=w^{\mathrm T}T^{-1}A[I,\{1,\dots,n\}]X
+        =w^{\mathrm T}T^{-1}V=b_p,
+\]
+故 $AX=B$。
+
+(2) 设 $X$ 是任一解。只看 $I$ 中的行，得到 $Tx_J+Cx_{J^c}=V$。因为 $T$ 可逆，左乘 $T^{-1}$ 得 $x_J=T^{-1}(V-Cx_{J^c})$。所以每个解都符合公式。自由参数的个数是 $J^c$ 的大小 $n-r$；$r=n$ 时 $J^c$ 为空，公式直接给出唯一解。
+\end{proof}
+
+\begin{notebox}{定量公式与消元法怎样配合}
+\thmref{6.11} 说明了“自由变量”为什么可以任意取：每选定一组自由变量的值，剩下 $r$ 个主元变量就被唯一确定。实际计算时不必真的去算 $T^{-1}$；把增广矩阵化为行阶梯形，然后从最后一层主元开始回代，得到的是同一个答案。前者适合写公式与证明，后者适合手算。
+\end{notebox}
+
+\begin{answerbox}{逐条回收章首三问}
+\textbf{1. 不相等的 $m,n$ 下怎样判断有解？} 把右端并入系数矩阵得到增广矩阵 $G=[A|B]$。由 \thmref{6.8}，$AX=B$ 有解当且仅当 $\operatorname{rank}G=\operatorname{rank}A$；无解当且仅当 $\operatorname{rank}G=\operatorname{rank}A+1$。用消元法时，就是看增广列是否出现主元。
+
+\medskip
+\textbf{2. 什么是秩？为什么确定？} 秩是矩阵的最大非零子式的阶数。因为所有子式只有有限多个，最大阶数存在；\lemref{6.3} 保证“没有 $r+1$ 阶非零子式”推出所有更高阶子式都为零，所以这个最大阶数唯一。见 \defref{6.2}、\thmref{6.4}。
+
+\medskip
+\textbf{3. 有解时何时唯一？} 设 $r=\operatorname{rank}A$。有解且 $r=n$ 时唯一；有解且 $r<n$ 时有无穷多个解。证明的关键是：$r<n$ 时 $AX=0$ 有非零解，把它加到任一特解上得到不同的解，再用实数倍数得到无穷多个；$r=n$ 时 $AX=0$ 只有零解，两个解之差只能为零。见 \thmref{6.7}、\thmref{6.8}。
+\end{answerbox}
+
+\exerciseheading{6}
+
+\begin{enumerate}[label=\textbf{6.\arabic*},leftmargin=3.1em,itemsep=0.55em]
+  \item \label{ex:6.1} 求下列矩阵的秩，并说明理由：
+  \[
+    A=\begin{bmatrix}1&2&0&1\\2&4&1&2\\1&2&1&1\end{bmatrix}.
+  \]
+  \item \label{ex:6.2} 设
+  \[
+    A=\begin{bmatrix}1&2\\2&4\\0&1\end{bmatrix}.
+  \]
+  分别对 $B_1=\begin{bmatrix}1\\2\\0\end{bmatrix}$ 与 $B_2=\begin{bmatrix}1\\0\\0\end{bmatrix}$ 计算 $\operatorname{rank}A$、$\operatorname{rank}[A|B_i]$，并判断 $AX=B_i$ 是否有解。
+  \item \label{ex:6.3} 解线性方程组
+  \[
+    \begin{cases}
+      x_1+x_2+x_3+x_4=2,\\
+      2x_1+2x_2+2x_3+2x_4=4,\\
+      x_1-x_2+x_3-x_4=0,
+    \end{cases}
+  \]
+  写出全部解的向量形式。
+  \item \label{ex:6.4} 设 $A$ 是 $m\times n$ 矩阵，且 $m<n$。证明 $AX=0$ 一定有非零解。
+  \item \label{ex:6.5} 设 $A$ 是 $4\times3$ 矩阵，$B$ 是 $4\times1$ 矩阵。若 $\operatorname{rank}A=3$，问 $\operatorname{rank}[A|B]$ 可能取哪些值？分别说明方程组 $AX=B$ 的解的情形。
+  \item \label{ex:6.6} 用增广矩阵的秩判断下列方程组是否有解，并在有解时求解：
+  \[
+    \begin{cases}
+      x+2y+3z=1,\\
+      2x+4y+6z=2,\\
+      x+y+z=0,\\
+      y+z=0.
+    \end{cases}
+  \]
+\end{enumerate}
+
+\solutionheading{6}
+
+\solitem{6.1}
+记 $A$ 的第一、二、三行分别为 $r_1,r_2,r_3$。直接核对可得 $r_2=r_1+r_3$，所以任取三列作成的 $3$ 阶子式，其第二行都等于第一行与第三行之和；由关于行的多线性与交错性，这样的 $3$ 阶子式的值为 $0$。因此 $\operatorname{rank}A\le2$。
+
+另一方面，取第 $1,3$ 行与第 $2,3$ 列，得到二阶子式
+\[
+  \begin{vmatrix}2&0\\2&1\end{vmatrix}=2\ne0.
+\]
+所以 $\operatorname{rank}A\ge2$。于是 $\operatorname{rank}A=2$。
+
+\solitem{6.2}
+先算 $\operatorname{rank}A$。$A$ 的第 $1,2$ 列成比例（第 $2$ 列是第 $1$ 列的 $2$ 倍），但取第 $1,3$ 行与第 $1,2$ 列，得
+\[
+  \begin{vmatrix}1&2\\0&1\end{vmatrix}=1\ne0.
+\]
+所以 $\operatorname{rank}A\ge2$。$A$ 只有两列，故 $\operatorname{rank}A\le2$，于是 $\operatorname{rank}A=2$。
+
+对 $B_1=(1,2,0)^{\mathrm T}$，$G_1=[A|B_1]$ 的第三列等于第一列，所以 $G_1$ 的列空间与 $A$ 相同；其最大非零子式仍为上述二阶子式，且三列为第一列的倍数组合，任意三阶子式为零。因此 $\operatorname{rank}G_1=2$。由 \thmref{6.8}，$AX=B_1$ 有解；又秩 $2=n$，解唯一。解为 $x=1,y=0$。
+
+对 $B_2=(1,0,0)^{\mathrm T}$，$G_2=[A|B_2]$ 的 $3$ 阶子式为
+\[
+  \begin{vmatrix}1&2&1\\2&4&0\\0&1&0\end{vmatrix}
+  =1\cdot(4\cdot0-0\cdot1)-2\cdot(2\cdot0-0\cdot0)+1\cdot(2\cdot1-4\cdot0)
+  =2\ne0.
+\]
+所以 $\operatorname{rank}G_2=3$（$G_2$ 只有三列），而 $\operatorname{rank}A=2$。由 \thmref{6.8}，$AX=B_2$ 无解。
+
+\solitem{6.3}
+写出增广矩阵：
+\[
+  G=\begin{bmatrix}
+    1&1&1&1&2\\
+    2&2&2&2&4\\
+    1&-1&1&-1&0
+  \end{bmatrix}.
+\]
+第 $2$ 行减去第 $1$ 行的 $2$ 倍，第 $3$ 行减去第 $1$ 行：
+\[
+  \begin{bmatrix}
+    1&1&1&1&2\\
+    0&0&0&0&0\\
+    0&-2&0&-2&-2
+  \end{bmatrix}
+  \longrightarrow
+  \begin{bmatrix}
+    1&1&1&1&2\\
+    0&1&0&1&1\\
+    0&0&0&0&0
+  \end{bmatrix}
+\]
+（第三步将第 $3$ 行除以 $-2$ 后与第 $2$ 行交换）。系数部分有两个主元，增广列无主元，所以 $\operatorname{rank}A=\operatorname{rank}G=2<4$，方程组有无穷多解。
+
+由第二行 $x_2+x_4=1$，得 $x_2=1-x_4$。由第一行
+\[
+  x_1=2-x_2-x_3-x_4
+     =2-(1-x_4)-x_3-x_4
+     =1-x_3.
+\]
+令 $x_3=s,x_4=t$，全部解为
+\[
+  \begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}
+  =\begin{bmatrix}1-s\\1-t\\s\\t\end{bmatrix}
+  =\begin{bmatrix}1\\1\\0\\0\end{bmatrix}
+  +s\begin{bmatrix}-1\\0\\1\\0\end{bmatrix}
+  +t\begin{bmatrix}0\\-1\\0\\1\end{bmatrix},
+  \qquad s,t\in\mathbb R.
+\]
+
+\solitem{6.4}
+因为 $A$ 是 $m\times n$ 矩阵，它的任何子式的阶数都不超过行数 $m$，所以
+\[
+  \operatorname{rank}A\le m<n.
+\]
+由 \thmref{6.7}(1)，当 $\operatorname{rank}A<n$ 时，$AX=0$ 有非零解。故结论成立。特别地，当 $m<n$ 时，齐次方程 $AX=0$ 的方程个数少于未知数个数，总有非零解。
+
+\solitem{6.5}
+$A$ 是 $4\times3$ 矩阵，$\operatorname{rank}A=3$。$G=[A|B]$ 比 $A$ 只多一列，故
+\[
+  \operatorname{rank}G\in\{3,4\}.
+\]
+若 $\operatorname{rank}G=3$，则 $\operatorname{rank}G=\operatorname{rank}A$，由 \thmref{6.8} 方程组有解；又 $n=3=\operatorname{rank}A$，所以解唯一。事实上，$A$ 的三个列线性无关，$A$ 有一个非零的 $3$ 阶子式，$AX=B$ 若相容便只能有唯一解。
+
+若 $\operatorname{rank}G=4$，则 $\operatorname{rank}G=\operatorname{rank}A+1$，由 \thmref{6.8} 方程组无解。由于 $G$ 只有 $4$ 列，秩为 $4$ 意味着 $G$ 有一个 $4$ 阶非零子式，也就是增广矩阵的列满秩。
+
+\solitem{6.6}
+增广矩阵为
+\[
+  G=\begin{bmatrix}
+    1&2&3&1\\
+    2&4&6&2\\
+    1&1&1&0\\
+    0&1&1&0
+  \end{bmatrix}.
+\]
+依次作行变换：第 $2$ 行减去第 $1$ 行的 $2$ 倍，第 $3$ 行减去第 $1$ 行：
+\[
+  \begin{bmatrix}
+    1&2&3&1\\
+    0&0&0&0\\
+    0&-1&-2&-1\\
+    0&1&1&0
+  \end{bmatrix}.
+\]
+交换第 $2,4$ 行，再把第 $3$ 行乘以 $-1$：
+\[
+  \begin{bmatrix}
+    1&2&3&1\\
+    0&1&1&0\\
+    0&1&2&1\\
+    0&0&0&0
+  \end{bmatrix}.
+\]
+第 $3$ 行减去第 $2$ 行：
+\[
+  \begin{bmatrix}
+    1&2&3&1\\
+    0&1&1&0\\
+    0&0&1&1\\
+    0&0&0&0
+  \end{bmatrix}.
+\]
+系数部分的主元列是第 $1,2,3$ 列，共 $3$ 个；增广列没有主元，所以 $\operatorname{rank}A=\operatorname{rank}G=3$，有解且唯一（$n=3$）。回代：
+\[
+  z=1,\qquad y+z=0\Rightarrow y=-1,
+\]
+\[
+  x+2y+3z=1\Rightarrow x-2+3=1\Rightarrow x=0.
+\]
+解为 $(x,y,z)=(0,-1,1)$。直接验证：$0-2+3=1$，$0-2+3=1$，$0-1+1=0$，$-1+1=0$，全部成立。

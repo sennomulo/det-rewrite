@@ -1,0 +1,254 @@
+﻿\chapter{矩阵与行列式的递归定义}
+\label{chap:2}
+\markboth{第 2 章\enspace 矩阵与行列式的递归定义}{第 2 章\enspace 矩阵与行列式的递归定义}
+
+\begin{questionbox}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+  \item 一个矩阵由哪些信息确定？“删去某行某列”以后还剩什么？
+  \item 为什么行列式可以只对正方形数表定义，并且用“降一阶”的方式定义？
+  \item 按第一列、按任意一列、按若干列展开，为什么会得到同一个数？
+\end{enumerate}
+\end{questionbox}
+
+上一章只使用了数和排列。这一章把数排成矩形，再把“行列式”定义为正方形数表的一个数。定义是递归的：$n$ 阶行列式用 $n-1$ 阶行列式来定义。这样做的好处是，每一阶的计算最终都能落到 $1$ 阶或 $2$ 阶，而不必一开始就背一个包含 $n!$ 项的大公式。
+
+\section{从数表到矩阵}
+\label{sec:2-1}
+
+\begin{exbox}{exm:2.1}{一个 $2\times3$ 的数表和一个 $3\times3$ 的数表}
+下面是一个 $2\times3$ 的数表和一个 $3\times3$ 的数表：
+\[
+  A=\begin{bmatrix} 1&2&3\\ 4&5&6\end{bmatrix},
+  \qquad
+  B=\begin{bmatrix} 1&2&3\\ 0&4&5\\ 1&0&6\end{bmatrix}.
+\]
+$A$ 有 $2$ 行、$3$ 列；$B$ 有 $3$ 行、$3$ 列。$A$ 的第 $2$ 行第 $3$ 列的元是 $6$，$B$ 的第 $3$ 行第 $1$ 列的元是 $1$。把 $A$ 的第 $2$ 行与第 $1$ 列删去，剩下的是 $1\times2$ 的数表 $[2,3]$；把 $B$ 的第 $1$ 行第 $1$ 列删去，剩下的是
+\[
+  \begin{bmatrix}4&5\\0&6\end{bmatrix}.
+\]
+这两个数表的大小不同，但每一个都可以继续按行、列来读。矩阵就是这种“按位置读数”的对象。
+\end{exbox}
+
+\begin{defbox}{def:2.2}{矩阵、尺寸、行、列与相等}
+设 $m,n$ 是正整数。由 $mn$ 个数排成的 $m$ 行 $n$ 列矩形数表
+\[
+  A=
+  \begin{bmatrix}
+    a_{1,1}&a_{1,2}&\cdots&a_{1,n}\\
+    a_{2,1}&a_{2,2}&\cdots&a_{2,n}\\
+    \vdots&\vdots&&\vdots\\
+    a_{m,1}&a_{m,2}&\cdots&a_{m,n}
+  \end{bmatrix}
+\]
+叫作一个 $m\times n$ \textbf{矩阵}。数 $a_{i,j}$ 叫作它的 $(i,j)$-元；第 $i$ 行组成的 $1\times n$ 矩阵叫作\textbf{行} $i$，第 $j$ 列组成的 $m\times1$ 矩阵叫作\textbf{列} $j$。
+
+有序对 $(m,n)$ 叫作 $A$ 的\textbf{尺寸}。若 $m=n$，称 $A$ 为\textbf{方阵}，并称 $n$ 为它的\textbf{阶}。两个矩阵相等，是指尺寸相同且每个对应位置的元都相等。
+
+本书中矩阵的元默认是实数。原书把矩阵称为“阵”，把 $n$ 阶方阵称为“$n$ 级阵”，这里改用今日通行的说法。
+\end{defbox}
+
+\begin{defbox}{def:2.3}{转置、保留子矩阵与删行删列}
+设 $A$ 是 $m\times n$ 矩阵。
+
+\textbf{转置} $A^{\mathrm T}$ 是 $n\times m$ 矩阵，定义为 $[A^{\mathrm T}]_{i,j}=a_{j,i}$：把 $A$ 的行写成列，列写成行。
+
+设 $1\le i\le m$，$1\le j\le n$。记 $A(i|j)$ 为删去 $A$ 的第 $i$ 行和第 $j$ 列后剩下的 $(m-1)\times(n-1)$ 矩阵。更一般地，若 $I\subseteq\{1,\dots,m\}$，$J\subseteq\{1,\dots,n\}$，记 $A(I|J)$ 为删去所有 $I$ 中的行与所有 $J$ 中的列后剩下的矩阵。
+
+反过来，若 $I=\{i_1<\cdots<i_s\}$，$J=\{j_1<\cdots<j_t\}$，记 $A[I,J]$ 为取 $A$ 的第 $i_1,\dots,i_s$ 行与第 $j_1,\dots,j_t$ 列、按原来相对次序排成的 $s\times t$ 矩阵。删行删列与保留行列是两种相反的操作，读公式时要注意下标是否被保留。
+
+例如，若
+\[
+  B=\begin{bmatrix}1&2&3\\0&4&5\\1&0&6\end{bmatrix},
+\]
+则
+\[
+  B(1|1)=\begin{bmatrix}4&5\\0&6\end{bmatrix},\qquad
+  B[\{1,3\},\{2,3\}]=\begin{bmatrix}2&3\\0&6\end{bmatrix}.
+\]
+转置满足 $(A^{\mathrm T})^{\mathrm T}=A$；直接比较两边的 $(i,j)$-元即可。
+\end{defbox}
+
+\begin{defbox}{def:2.4}{矩阵的加法与数乘}
+设 $A,B$ 都是 $m\times n$ 矩阵，$k$ 是数。定义 $A+B$ 为逐元相加：
+\[
+  [A+B]_{i,j}=a_{i,j}+b_{i,j}.
+\]
+定义数乘 $kA$ 为逐元相乘：
+\[
+  [kA]_{i,j}=k\,a_{i,j}.
+\]
+只有同尺寸的矩阵才能相加。矩阵减法和零矩阵按通常方式理解。
+\end{defbox}
+
+\section{行列式的递归定义}
+\label{sec:2-2}
+
+\begin{exbox}{exm:2.5}{二阶的“交叉相减”}
+对二阶方阵
+\[
+  A=\begin{bmatrix}a&b\\ c&d\end{bmatrix},
+\]
+作交叉相减
+\[
+  ad-bc.
+\]
+例如
+\[
+  \begin{vmatrix}2&3\\1&4\end{vmatrix}=2\cdot4-3\cdot1=5,\qquad
+  \begin{vmatrix}1&2\\2&4\end{vmatrix}=1\cdot4-2\cdot2=0.
+\]
+这个数只依赖四个元，并且当两行成比例时它变成 $0$。下一节会看到，它正是二阶行列式；而高阶行列式将不断用这种二阶（最终一阶）的计算来定义。
+\end{exbox}
+
+\begin{defbox}{def:2.6}{行列式的递归定义}
+设 $A=(a_{i,j})$ 是 $n$ 阶方阵，$n\ge1$。定义 $A$ 的\textbf{行列式} $\det A$ 如下：
+\[
+  \det A=
+  \begin{cases}
+    a_{1,1}, & n=1,\\[2mm]
+    \displaystyle\sum_{i=1}^{n}(-1)^{i+1}a_{i,1}\det A(i|1), & n\ge2.
+  \end{cases}
+\]
+右边出现的 $A(i|1)$ 是 $n-1$ 阶方阵，所以这个定义确实在逐阶下降，最终落到一阶。$n$ 阶方阵的行列式是一个数；也常把 $\det A$ 写成 $|A|$，把 $A$ 的元具体写出时写成竖线数表。
+\end{defbox}
+
+\begin{exbox}{exm:2.7}{按第一列展开一个三阶行列式}
+设
+\[
+  A=\begin{bmatrix}
+    a_{11}&a_{12}&a_{13}\\
+    a_{21}&a_{22}&a_{23}\\
+    a_{31}&a_{32}&a_{33}
+  \end{bmatrix}.
+\]
+按 \defref{2.6} 沿第一列展开：
+\[
+  \det A
+  =a_{11}\det A(1|1)-a_{21}\det A(2|1)+a_{31}\det A(3|1).
+\]
+三个二阶子式分别是
+\[
+  \det A(1|1)=\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix},\quad
+  \det A(2|1)=\begin{vmatrix}a_{12}&a_{13}\\a_{32}&a_{33}\end{vmatrix},\quad
+  \det A(3|1)=\begin{vmatrix}a_{12}&a_{13}\\a_{22}&a_{23}\end{vmatrix}.
+\]
+代入二阶的交叉相减，得
+\[
+  \begin{aligned}
+    \det A={}&a_{11}(a_{22}a_{33}-a_{23}a_{32})
+            -a_{21}(a_{12}a_{33}-a_{13}a_{32})\\
+           &+a_{31}(a_{12}a_{23}-a_{13}a_{22}).
+  \end{aligned}
+\]
+例如
+\[
+  \begin{vmatrix}
+    1&2&3\\ 0&4&5\\ 1&0&6
+  \end{vmatrix}
+  =1\begin{vmatrix}4&5\\0&6\end{vmatrix}
+   -0\begin{vmatrix}2&3\\0&6\end{vmatrix}
+   +1\begin{vmatrix}2&3\\4&5\end{vmatrix}
+  =24+ (10-12)=22.
+\]
+这里 $0$ 乘的那一项可以直接省略。寻找含 $0$ 较多的列来展开，是计算行列式时最先应该尝试的策略。
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \r/\c in {1/1,1/2,1/3,2/1,2/2,2/3,3/1,3/2,3/3} {
+    \node[minimum width=10mm,minimum height=9mm,draw=rulegray,fill=cream] at (\c,-\r) {};
+  }
+  \node at (1,-1) {$a_{11}$}; \node at (2,-1) {$a_{12}$}; \node at (3,-1) {$a_{13}$};
+  \node at (1,-2) {$a_{21}$}; \node at (2,-2) {$a_{22}$}; \node at (3,-2) {$a_{23}$};
+  \node at (1,-3) {$a_{31}$}; \node at (2,-3) {$a_{32}$}; \node at (3,-3) {$a_{33}$};
+  \draw[coral,very thick,opacity=0.65] (0.45,-1.55) -- (3.55,-1.55);
+  \draw[coral,very thick,opacity=0.65] (0.55,-1.45) -- (1.45,-2.55);
+  \node[font=\small\color{coral},anchor=west] at (4.65,-1.35) {删去第 $2$ 行与第 $1$ 列};
+  \draw[->,thick,inkindigo!70] (3.6,-2.05) -- (4.35,-2.25);
+  \node[draw=teal!70,rounded corners=2pt,fill=teal!5,minimum width=24mm,minimum height=18mm] at (5.65,-2.65) {};
+  \node at (5.2,-2.2) {$a_{12}$}; \node at (6.1,-2.2) {$a_{13}$};
+  \node at (5.2,-2.95) {$a_{32}$}; \node at (6.1,-2.95) {$a_{33}$};
+  \node[font=\small,anchor=west] at (4.55,-3.95) {得二阶子式 $\det A(2|1)$};
+  \node[font=\small,anchor=west] at (0,-4.55) {展开项的符号为 $(-1)^{2+1}=-1$，所以这一项前面带负号。};
+\end{tikzpicture}
+\figcaption{图 2.1（TikZ 绘制）}{三阶行列式按第一列展开时，$a_{21}$ 的余子式来自删去第 $2$ 行和第 $1$ 列后剩下的二阶数表。符号由行号与列号之和 $2+1$ 决定。}
+\label{fig:2.1}
+\end{figure}
+
+\section{按任意一列展开}
+\label{sec:2-3}
+
+引入余子式的记号会让下面的公式更简短。对 $n$ 阶方阵 $A$ 与 $1\le i,j\le n$，定义
+\[
+  C_{i,j}=(-1)^{i+j}\det A(i|j).
+\]
+称 $C_{i,j}$ 为 $(i,j)$-元的\textbf{代数余子式}。按定义，
+\[
+  \det A=\sum_{i=1}^n a_{i,1}C_{i,1}.
+\]
+问题是：为什么一定要选第一列？选第 $2$ 列、第 $3$ 列，结果会不会不同？
+
+\begin{guessbox}{停下来猜一猜：按第 2 列展开，结果会不会变？}
+以三阶为例，
+\[
+  a_{12}C_{1,2}+a_{22}C_{2,2}+a_{32}C_{3,2}
+\]
+与按第一列展开的 $a_{11}C_{1,1}+a_{21}C_{2,1}+a_{31}C_{3,1}$ 形式不同。你猜它们相等吗？如果相等，说明行列式的值不依赖于“从哪一列开始降阶”。
+\end{guessbox}
+
+\begin{thmbox}{thm:2.8}{按任意一列展开}
+设 $A$ 是 $n$ 阶方阵，$n\ge1$，$1\le j\le n$。则
+\[
+  \det A=\sum_{i=1}^{n}a_{i,j}C_{i,j}
+  =\sum_{i=1}^{n}(-1)^{i+j}a_{i,j}\det A(i|j).
+  \label{eq:2-1}
+\]
+\end{thmbox}
+
+\begin{proof}
+对阶数 $n$ 作归纳。$n=1$ 时两边都等于 $a_{1,1}$。设 $n\ge2$，并且结论对 $n-1$ 阶成立。
+
+当 $j=1$ 时，这就是 \defref{2.6}。下面设 $j>1$。按定义沿第一列展开：
+\[
+  \det A=\sum_{k=1}^n(-1)^{k+1}a_{k,1}\det A(k|1).
+\]
+每个 $A(k|1)$ 是 $n-1$ 阶方阵，它的第 $j-1$ 列就是原矩阵第 $j$ 列删去第 $k$ 个元后剩下的列。由归纳假设，可以把 $\det A(k|1)$ 沿它的第 $j-1$ 列展开：
+\[
+  \det A(k|1)
+  =\sum_{i\ne k}(-1)^{i'+j-1}a_{i,j}\det\bigl(A(k|1)(i'|j-1)\bigr),
+\]
+其中 $i'=i$（若 $i<k$），$i'=i-1$（若 $i>k$）。代入上式并按 $a_{i,j}$ 合并同类项，$a_{i,j}$ 的系数是若干个 $(-1)^{k+1+i'+j-1}$ 与一个 $n-2$ 阶行列式的乘积之和。
+
+把 $i$ 固定，注意 $A(i|j)$ 是一个 $n-1$ 阶方阵，它的第一列就是原第一列删去第 $i$ 个元。再用一次归纳假设，把 $\det A(i|j)$ 沿它的第一列展开。比较两边的项与符号（若 $i<k$ 则 $k$ 在 $A(i|j)$ 中的行号为 $k-1$，若 $i>k$ 则行号为 $k$），恰好得到
+\[
+  (-1)^{i+j}\det A(i|j).
+\]
+因此合并后的系数正是 $C_{i,j}$，于是 $\det A=\sum_i a_{i,j}C_{i,j}$。
+\end{proof}
+
+把 \thmref{2.8} 用到 $j=1$ 便回到定义；用到 $j=n$ 便得到按最后一列展开。它说明“按哪一列降阶”只是计算路径的不同，不会改变结果。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+  \foreach \r in {1,2,3} {
+    \foreach \c in {1,2,3} {
+      \node[minimum width=9mm,minimum height=9mm,draw=rulegray,fill=cream] at (\c,-\r) {};
+    }
+  }
+  \node at (1,-1) {$a_{11}$}; \node at (2,-1) {$a_{12}$}; \node at (3,-1) {$a_{13}$};
+  \node at (1,-2) {$a_{21}$}; \node at (2,-2) {$a_{22}$}; \node at (3,-2) {$a_{23}$};
+  \node at (1,-3) {$a_{31}$}; \node at (2,-3) {$a_{32}$}; \node at (3,-3) {$a_{33}$};
+  \draw[teal,very thick,opacity=0.55] (2,-0.45) -- (2,-3.55);
+  \node[anchor=west,font=\small\color{teal}] at (3.7,-0.5) {选中的展开列 $j$};
+  \node[anchor=west,font=\small] at (3.7,-1.15) {每个 $a_{i,j}$ 配一个符号};
+  \node[anchor=west,font=\small] at (3.7,-1.65) {$(-1)^{i+j}$};
+  \node[anchor=west,font=\small] at (3.7,-2.15) {并删去它所在的行、列};
+  \node[anchor=west,font=\small] at (3.7,-2.65) {得到 $n-1$ 阶余子式};
+  \node[anchor=west,font=\small\color{amber}] at (3.7,-3.3) {沿这一列加起来};
+\end{tikzpicture}
+\figcaption{图 2.2（TikZ 绘制）}{按第 $j$ 列展开的“路线图”。同一列上的每个元都被选中一次，各自删去所在行与列，乘上交错符号后相加。}
+\label{fig:2.2}
+\end{figure}
+

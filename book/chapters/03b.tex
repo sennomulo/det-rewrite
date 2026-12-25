@@ -1,0 +1,301 @@
+\section{初等变换与行列式的计算}
+\label{sec:3-4}
+
+\begin{thmbox}{thm:3.8}{初等行变换、列变换对行列式的影响}
+设 $A$ 是 $n$ 阶方阵，$x$ 是数。
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 交换 $A$ 的两行（或两列），行列式变号。
+  \item 用非零数 $k$ 乘 $A$ 的某一行（或某一列），行列式乘以 $k$。因此
+  \[
+    \det(kA)=k^n\det A.
+  \]
+  \item 把 $A$ 的第 $p$ 行的 $x$ 倍加到第 $q$ 行（$p\ne q$），行列式不变；把第 $p$ 列的 $x$ 倍加到第 $q$ 列（$p\ne q$），行列式也不变。
+  \item 若 $A$ 有一行或一列全为 $0$，则 $\det A=0$。若 $A$ 有两行（或两列）成比例，则 $\det A=0$。
+\end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+（1）中关于行的部分由 \thmref{3.7}(3) 给出。下面以列为例证明关于列的部分：交换第 $p,q$ 列得到 $B$。由多线性，
+\[
+  \begin{aligned}
+    0&=\det[\dots,u+v,\dots,u+v,\dots]\\
+     &=\det[\dots,u,\dots,u,\dots]+\det[\dots,u,\dots,v,\dots]\\
+     &\quad+\det[\dots,v,\dots,u,\dots]+\det[\dots,v,\dots,v,\dots].
+  \end{aligned}
+\]
+首尾两项因有重复列而为 $0$，中间两项互为交换 $p,q$ 列后的行列式，故它们之和为 $0$，即 $\det B=-\det A$。
+
+(2) 把某一行（列）乘 $k$。将多线性中的“列 $j$ 取为 $kx$”写成“$s=k,t=0,x=x,y=0$”的形式，立即可见该行（列）的因子 $k$ 可以提到行列式外。对 $kA$ 的每一行都提一次 $k$，共提 $n$ 次，得 $\det(kA)=k^n\det A$。
+
+(3) 只看行。设 $B$ 是把第 $p$ 行的 $x$ 倍加到第 $q$ 行得到的矩阵。由关于第 $q$ 行的多线性，
+\[
+  \det B=\det A+x\det A',
+\]
+其中 $A'$ 是把 $A$ 的第 $q$ 行换成第 $p$ 行后得到的矩阵。$A'$ 有两行相同，所以 $\det A'=0$，故 $\det B=\det A$。列的情形把转置合上即可。
+
+(4) 零行或零列可由多线性提出因子 $0$。若第 $p,q$ 行成比例，设第 $q$ 行 $=c\cdot$ 第 $p$ 行。当 $c\ne0$ 时，从第 $q$ 行提出 $c$ 后有两行相同，故行列式为 $0$；当 $c=0$ 时第 $q$ 行为零行，也等于 $0$。对于列的情形，把同一论证用于转置矩阵即可。
+\end{proof}
+
+倍加不变是消元法最有用的一条：它允许我们把一个矩阵化成上三角矩阵，而不改变行列式。交换两行只改变符号，倍乘一行会改变数值，这三条合起来就是高斯消元计算行列式的全部规则。
+
+\begin{guessbox}{停下来猜一猜：先消成三角形，再乘对角线，需要改几次符号？}
+把一个矩阵用倍加消成上三角，过程中若从未交换两行，行列式就不变。若交换了 $t$ 次，最后上三角矩阵的对角元之积等于 $(-1)^t\det A$。你猜这个符号该怎样记才不会漏掉？
+\end{guessbox}
+
+\begin{exbox}{exm:3.9}{用行变换计算四阶行列式}
+计算
+\[
+  \det A=\begin{vmatrix}
+    1&2&0&1\\
+    2&5&1&0\\
+    0&1&3&1\\
+    1&3&1&2
+  \end{vmatrix}.
+\]
+用第 $1$ 行的倍数消去第 $2,4$ 行的第一个元：
+\[
+  \begin{aligned}
+    \det A
+    &=\begin{vmatrix}
+      1&2&0&1\\
+      0&1&1&-2\\
+      0&1&3&1\\
+      0&1&1&1
+    \end{vmatrix}
+    &&\begin{array}{l}R_2\leftarrow R_2-2R_1\\ R_4\leftarrow R_4-R_1\end{array}\\[2mm]
+    &=\begin{vmatrix}
+      1&2&0&1\\
+      0&1&1&-2\\
+      0&0&2&3\\
+      0&0&0&3
+    \end{vmatrix}
+    &&\begin{array}{l}R_3\leftarrow R_3-R_2\\ R_4\leftarrow R_4-R_2\end{array}.
+  \end{aligned}
+\]
+两次都是倍加，不改变行列式。最后得到上三角矩阵，行列式等于对角线元之积：
+\[
+  \det A=1\cdot1\cdot2\cdot3=6.
+\]
+这里没有交换行，所以没有额外符号。若曾交换一次，就要在最后乘上 $-1$。
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[font=\small\bfseries\color{inkindigo}] at (0.72,2.5) {原矩阵};
+  \node[font=\small\bfseries\color{inkindigo}] at (4.02,2.5) {消去第一列};
+  \node[font=\small\bfseries\color{inkindigo}] at (7.32,2.5) {上三角};
+  % 三个 3x3 数表的底色：对角线为琥珀色，已消去的零元为青色
+  \foreach \xoff in {0,3.3,6.6} {
+    \foreach \i in {1,2,3} {
+      \fill[amber!18] ({\xoff+0.72*(\i-1)-0.36},{2.06-0.62*\i}) rectangle ++(0.72,0.62);
+    }
+  }
+  \foreach \i/\j in {2/1,3/1} {
+    \fill[teal!16] ({3.3+0.72*(\j-1)-0.36},{2.06-0.62*\i}) rectangle ++(0.72,0.62);
+  }
+  \foreach \i/\j in {2/1,3/1,3/2} {
+    \fill[teal!16] ({6.6+0.72*(\j-1)-0.36},{2.06-0.62*\i}) rectangle ++(0.72,0.62);
+  }
+  % 网格
+  \foreach \xoff in {0,3.3,6.6} {
+    \draw[rulegray] ({\xoff-0.36},0.20) rectangle ({\xoff+1.80},2.06);
+    \foreach \k in {1,2} {
+      \draw[rulegray] ({\xoff+0.72*\k-0.36},0.20) -- ({\xoff+0.72*\k-0.36},2.06);
+      \draw[rulegray] ({\xoff-0.36},{2.06-0.62*\k}) -- ({\xoff+1.80},{2.06-0.62*\k});
+    }
+  }
+  % 数表内容
+  \foreach \r/\c/\v in {1/1/1,1/2/2,1/3/0,2/1/2,2/2/5,2/3/1,3/1/0,3/2/1,3/3/3} {
+    \node[font=\scriptsize] at ({0.72*(\c-1)},{1.75-0.62*(\r-1)}) {$\v$};
+  }
+  \foreach \r/\c/\v in {1/1/1,1/2/2,1/3/0,2/1/0,2/2/1,2/3/1,3/1/0,3/2/1,3/3/3} {
+    \node[font=\scriptsize] at ({3.3+0.72*(\c-1)},{1.75-0.62*(\r-1)}) {$\v$};
+  }
+  \foreach \r/\c/\v in {1/1/1,1/2/2,1/3/0,2/1/0,2/2/1,2/3/1,3/1/0,3/2/0,3/3/2} {
+    \node[font=\scriptsize] at ({6.6+0.72*(\c-1)},{1.75-0.62*(\r-1)}) {$\v$};
+  }
+  \draw[->,thick,inkindigo!65] (2.02,1.13) -- (2.88,1.13) node[midway,above,font=\scriptsize] {倍加};
+  \draw[->,thick,inkindigo!65] (5.32,1.13) -- (6.18,1.13) node[midway,above,font=\scriptsize] {倍加};
+  \node[anchor=west,font=\small] at (8.9,1.75) {对角元之积};
+  \node[anchor=west,font=\small] at (8.9,1.15) {$1\cdot1\cdot2=2$};
+  \node[anchor=west,font=\small\color{softgray}] at (8.9,0.45) {若交换了 $t$ 次行，};
+  \node[anchor=west,font=\small\color{softgray}] at (8.9,-0.05) {最后再乘 $(-1)^t$。};
+\end{tikzpicture}
+\figcaption{图 3.2（TikZ 绘制）}{消元计算行列式的路线。每一步倍加都不改变行列式；把主对角线以下的元逐个消成 $0$ 后，行列式就是对角线元之积。}
+\label{fig:3.2}
+\end{figure}
+
+\begin{warnbox}{错误推理：$\det(A+B)=\det A+\det B$？}
+“行列式关于每一列都是线性的，那它自然对矩阵加法也是线性的，所以 $\det(A+B)=\det A+\det B$。”
+
+前一句“关于每一列线性”是真的，后一句却把“固定其他列、只让一列变化”的线性，误当成了“所有列一起变化”的线性。取
+\[
+  A=B=I_2=\begin{bmatrix}1&0\\0&1\end{bmatrix}.
+\]
+则 $A+B=2I_2$，所以
+\[
+  \det(A+B)=\det(2I_2)=4,
+\]
+而
+\[
+  \det A+\det B=1+1=2.
+\]
+两者不相等。
+
+错在哪里？多线性只保证“一次动一列”时可以拆开。两列同时动时，分配律会交叉出四项：
+\[
+  \det[a+c,b+d]=\det[a,b]+\det[a,d]+\det[c,b]+\det[c,d].
+\]
+多出来的两个“混合项”一般不为零。正确的公式是 $\det(A+B)$ 等于四个混合行列式之和；只有当不同列交叉项都消失时，它才碰巧等于 $\det A+\det B$。注意 $\det(kA)=k^n\det A$ 也提醒我们：把整个矩阵乘 $k$ 会从 $n$ 列各提出一个 $k$，而不是只提一个 $k$。
+\end{warnbox}
+
+\begin{answerbox}{逐条回收章首三问}
+\textbf{1. 为什么单位矩阵与三角形矩阵的行列式好看？} 在完全展开式中，单位矩阵只有恒等排列的乘积非零，且符号为 $+1$，所以 $\det I=1$。三角形矩阵的非零项也只能取对角元，故行列式为对角元之积，见 \exmref{3.1} 与 \exmref{2.11}。
+
+\medskip
+\textbf{2. 哪三条性质完全决定行列式？} 规范性、多线性、交错性。满足这三条的函数必等于完全展开式，因此必等于 $\det$，见 \thmref{3.4} 与 \thmref{3.5}。
+
+\medskip
+\textbf{3. 三种行变换怎样改变行列式？} 交换两行变号；用 $k$ 乘一行，行列式乘 $k$；把一行的 $x$ 倍加到另一行，行列式不变。交换行 $t$ 次后上三角化，原行列式等于 $(-1)^t$ 乘对角线元之积。列变换有完全平行的结论，见 \thmref{3.8}。
+\end{answerbox}
+
+\exerciseheading{3}
+
+\begin{enumerate}[label=\textbf{3.\arabic*},leftmargin=3.1em,itemsep=0.55em]
+  \item \label{ex:3.1} 用行变换把矩阵化为上三角矩阵，并计算行列式：
+  \[
+    \begin{vmatrix}
+      2&1&-1&3\\
+      0&3&1&1\\
+      1&-1&2&0\\
+      1&2&0&1
+    \end{vmatrix}.
+  \]
+  \item \label{ex:3.2} 设 $A$ 是 $n$ 阶方阵，$k$ 是数。证明 $\det(kA)=k^n\det A$。
+  \item \label{ex:3.3} 设 $A$ 是 $n$ 阶方阵，其第 $p$ 行等于第 $q$ 行的 $c$ 倍（$p\ne q$）。不直接使用“成比例行列式为零”的结论，而从多线性与前两条性质出发证明 $\det A=0$。
+  \item \label{ex:3.4} 设 $A$ 是 $n$ 阶方阵，其副对角线上的元全为 $1$，其余元全为 $0$；也就是说，当 $i+j=n+1$ 时 $a_{i,j}=1$，其余情形 $a_{i,j}=0$。证明 $\det A=(-1)^{n(n-1)/2}$。
+  \item \label{ex:3.5} 计算三阶行列式
+  \[
+    D_3=\begin{vmatrix}
+      x&a&a\\ a&x&a\\ a&a&x
+    \end{vmatrix},
+  \]
+  并猜测 $n$ 阶情形（对角线为 $x$、其余为 $a$）的行列式公式。
+  \item \label{ex:3.6} 设 $A$ 是 $n$ 阶方阵，其中第 $r$ 行是其余 $n-1$ 行的线性组合：
+  \[
+    R_r=c_1R_1+\cdots+\widehat{c_rR_r}+\cdots+c_nR_n.
+  \]
+  利用多线性证明 $\det A=0$。
+\end{enumerate}
+
+\solutionheading{3}
+
+\solitem{3.1}
+记
+\[
+  A=\begin{bmatrix}
+    2&1&-1&3\\
+    0&3&1&1\\
+    1&-1&2&0\\
+    1&2&0&1
+  \end{bmatrix}.
+\]
+先交换第 $1$ 行与第 $3$ 行，使左上角为 $1$，行列式变号：
+\[
+  \det A=-\begin{vmatrix}
+    1&-1&2&0\\
+    0&3&1&1\\
+    2&1&-1&3\\
+    1&2&0&1
+  \end{vmatrix}.
+\]
+用第 $1$ 行消去第 $3,4$ 行的首元：
+\[
+  \det A=-\begin{vmatrix}
+    1&-1&2&0\\
+    0&3&1&1\\
+    0&3&-5&3\\
+    0&3&-2&1
+  \end{vmatrix}.
+\]
+再用第 $2$ 行消去第 $3,4$ 行：
+\[
+  \det A=-\begin{vmatrix}
+    1&-1&2&0\\
+    0&3&1&1\\
+    0&0&-6&2\\
+    0&0&-3&0
+  \end{vmatrix}.
+\]
+最后用第 $3$ 行消去第 $4$ 行：$R_4\leftarrow R_4-\frac12R_3$，
+\[
+  \det A=-\begin{vmatrix}
+    1&-1&2&0\\
+    0&3&1&1\\
+    0&0&-6&2\\
+    0&0&0&-1
+  \end{vmatrix}
+  =-\bigl(1\cdot3\cdot(-6)\cdot(-1)\bigr)=-18.
+\]
+
+\solitem{3.2}
+按行看，$kA$ 的每一行都是 $A$ 的对应行乘以 $k$。由关于第 $1$ 行的多线性，提出一个 $k$；再对第 $2$ 行提出 $k$；依次做 $n$ 次，共提出 $k^n$。因此
+\[
+  \det(kA)=k^n\det A.
+\]
+例如 $n=2$ 时 $\det(kA)=k^2\det A$，而不是 $k\det A$：$kA$ 的两行都各带一个 $k$。
+
+\solitem{3.3}
+设第 $q$ 行为 $c$ 乘第 $p$ 行。把第 $q$ 行写成 $cR_p$。若 $p\ne q$，由关于第 $q$ 行的多线性，
+\[
+  \det A=\det[\dots,R_p,\dots,cR_p,\dots]=c\det[\dots,R_p,\dots,R_p,\dots].
+\]
+右边括号中的矩阵第 $p$ 行与第 $q$ 行相同，由关于行的交错性（\thmref{3.7}(2)）其行列式为 $0$，所以 $\det A=0$。
+
+\solitem{3.4}
+把副对角线上的 $1$ 通过交换列移到主对角线。第 $1$ 列的 $1$ 在第 $n$ 行，把它与第 $1$ 列交换需要 $n-1$ 次；第 $2$ 列的 $1$ 在第 $n-1$ 行，再交换到第 $2$ 列需要 $n-2$ 次；依次类推，共需
+\[
+  (n-1)+(n-2)+\cdots+1=\frac{n(n-1)}2
+\]
+次列交换。交换后得到单位矩阵 $I_n$，其行列式为 $1$。每次交换变号，所以
+\[
+  \det A=(-1)^{n(n-1)/2}\det I_n=(-1)^{n(n-1)/2}.
+\]
+
+\solitem{3.5}
+把第 $2,3$ 列都加到第 $1$ 列。由倍加不变，
+\[
+  D_3=\begin{vmatrix}
+    x+2a&a&a\\ x+2a&x&a\\ x+2a&a&x
+  \end{vmatrix}.
+\]
+第 $1$ 列提出公因子 $x+2a$：
+\[
+  D_3=(x+2a)\begin{vmatrix}
+    1&a&a\\ 1&x&a\\ 1&a&x
+  \end{vmatrix}.
+\]
+再用第 $1$ 行消去第 $2,3$ 行：$R_2\leftarrow R_2-R_1$，$R_3\leftarrow R_3-R_1$，
+\[
+  D_3=(x+2a)\begin{vmatrix}
+    1&a&a\\ 0&x-a&0\\ 0&0&x-a
+  \end{vmatrix}
+  =(x+2a)(x-a)^2.
+\]
+猜测 $n$ 阶情形为
+\[
+  D_n=\begin{vmatrix}
+    x&a&\cdots&a\\ a&x&\cdots&a\\ \vdots&\vdots&\ddots&\vdots\\ a&a&\cdots&x
+  \end{vmatrix}
+  =\bigl(x+(n-1)a\bigr)(x-a)^{n-1}.
+\]
+做法完全相同：把所有列加到第 $1$ 列，提出 $x+(n-1)a$，再从其余各行减去第 $1$ 行，得到上三角矩阵。
+
+\solitem{3.6}
+设 $R_r=\sum_{k\ne r}c_kR_k$。把第 $r$ 行看作 $n$ 个行的和，由关于第 $r$ 行的多线性，
+\[
+  \det A=\sum_{k\ne r}c_k\det A_k,
+\]
+其中 $A_k$ 是把第 $r$ 行换成第 $k$ 行后得到的矩阵。$A_k$ 的第 $r$ 行与第 $k$ 行相同，由关于行的交错性，$\det A_k=0$。因此 $\det A=0$。

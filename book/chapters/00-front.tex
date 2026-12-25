@@ -1,0 +1,94 @@
+﻿\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[cream] (current page.south west) rectangle (current page.north east);
+  \fill[inkindigo!7] (current page.north west) -- ++(0,-8.2) -- (current page.north east) -- cycle;
+  \draw[inkindigo!35,line width=0.8pt] ([xshift=24mm,yshift=-24mm]current page.north west) rectangle ([xshift=-24mm,yshift=24mm]current page.south east);
+  \node[anchor=west,font=\large\bfseries\color{teal}] at ([xshift=32mm,yshift=-37mm]current page.north west) {数学 · 基础读本};
+  \node[anchor=west,font=\fontsize{44}{52}\selectfont\bfseries\color{inkindigo}] at ([xshift=30mm,yshift=-78mm]current page.north west) {行列式入门};
+  \node[anchor=west,font=\fontsize{19}{25}\selectfont\color{teal!85!black}] at ([xshift=32mm,yshift=-98mm]current page.north west) {从排列、递归展开到线性方程组};
+  \node[anchor=west,font=\large\color{softgray}] at ([xshift=32mm,yshift=-114mm]current page.north west) {重写本};
+  % decorative determinant tile
+  \begin{scope}[shift={([xshift=106mm,yshift=-177mm]current page.north west)},scale=1.0]
+    \fill[white,rounded corners=4mm,draw=inkindigo!20,line width=0.6pt] (-42mm,-34mm) rectangle (42mm,34mm);
+    \draw[inkindigo!75,line width=1.6pt] (-27mm,-23mm) -- (-27mm,23mm);
+    \draw[inkindigo!75,line width=1.6pt] (27mm,-23mm) -- (27mm,23mm);
+    \node[font=\Large\bfseries\color{inkindigo}] at (-15mm,15mm) {$a_{11}$};
+    \node[font=\Large\bfseries\color{inkindigo}] at (0mm,15mm) {$a_{12}$};
+    \node[font=\Large\bfseries\color{inkindigo}] at (15mm,15mm) {$a_{13}$};
+    \node[font=\Large\bfseries\color{teal}] at (-15mm,0mm) {$a_{21}$};
+    \node[font=\Large\bfseries\color{teal}] at (0mm,0mm) {$a_{22}$};
+    \node[font=\Large\bfseries\color{teal}] at (15mm,0mm) {$a_{23}$};
+    \node[font=\Large\bfseries\color{amber}] at (-15mm,-15mm) {$a_{31}$};
+    \node[font=\Large\bfseries\color{amber}] at (0mm,-15mm) {$a_{32}$};
+    \node[font=\Large\bfseries\color{amber}] at (15mm,-15mm) {$a_{33}$};
+    \draw[decorate,decoration={brace,amplitude=3pt},teal!80,line width=0.7pt] (27mm,-21mm) -- (27mm,21mm);
+  \end{scope}
+  \node[anchor=west,font=\large\color{inkindigo}] at ([xshift=32mm,yshift=-223mm]current page.north west) {Determinantulo\quad 原著};
+  \node[anchor=west,font=\normalsize\color{softgray}] at ([xshift=32mm,yshift=-232mm]current page.north west) {据二维、三维与高维的行列式课堂重写};
+  \draw[amber,line width=1.2pt] ([xshift=32mm,yshift=-240mm]current page.north west) -- ++(26mm,0);
+  \node[anchor=west,font=\normalsize\color{softgray}] at ([xshift=32mm,yshift=-250mm]current page.north west) {二〇二六年版};
+\end{tikzpicture}
+\end{titlepage}
+
+\pagestyle{empty}
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{30mm}
+\begin{flushright}
+{\large\itshape\color{softgray} 献给每一个愿意把“为什么”问到底的读者。}
+\end{flushright}
+
+\cleardoublepage
+\pagestyle{fancy}
+\phantomsection
+\addcontentsline{toc}{chapter}{重写说明}
+\markboth{重写说明}{重写说明}
+\chapter*{重写说明}
+\label{chap:front}
+
+\noindent 这本书的原著是 Determinantulo 的《行列式入门》。原书用极简的中学代数语言，从“删去若干位置后，剩下的数排在第几”讲起，一路讲到排列的符号、行列式的递归定义、行列式的性质、矩阵乘法、Cramer 公式以及一般线性方程组。它的语气亲切，句子却常常很短、很碎；不少术语也有意使用了作者自己的叫法，例如把“矩阵”叫作“阵”，把“伴随矩阵”叫作“古伴”。
+
+本重写本做的不只是替换词语。我们把原书的正文重新组织为七章：每一章围绕三个可以回答的问题展开，在正式定义前先给可手算的例子，在重要定理前先让读者猜一猜，在章末把三个问题逐条收回；每章另配六道习题与完整解答。数学命题、条件和结论都以原书为准，变动的是叙述顺序、语言与版式。
+
+\begin{notebox}{关于底本与适用范围}
+底本为 \href{https://github.com/septsea/det}{github.com/septsea/det}，提交 \texttt{b582ece}（2025-06-28），原书 \texttt{libro.pdf}。重写本覆盖原书正文 §1.1--§1.32 的完整主线，并把原书附录 A、B 的预备知识压缩为附录 A。原书附录 C“Afterstories”共 52 节，篇幅超过正文，是一门独立的延伸课程；本书不把它逐节展开，而是在附录 B 中给出逐节地图与阅读顺序，在\chapref{7} 末尾给出几条通往后续课程的线索。所有新增的图都是 TikZ 绘制，所有补充的“错误推理”都明确标出，不与原书命题混同。
+\end{notebox}
+
+\begin{notebox}{术语约定}
+原书用“阵”表示矩阵，用“古伴”表示伴随矩阵。本书采用今天通用的“矩阵”“伴随矩阵”，并在附录 C 给出对照。原书的“可比数”即有理数。除特别声明外，矩阵的元都在实数范围内取值；所有结论对有理数、复数也同样成立。行、列、子阵、子式的下标一律从 $1$ 开始。
+\end{notebox}
+
+\section*{怎样读这本书}
+\addcontentsline{toc}{section}{怎样读这本书}
+
+\par\noindent\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=8mm and 9mm, every node/.style={boxnode}]
+  \node (p1) [draw=teal!70!black,fill=teal!7] {预备知识\\[-2pt]{\footnotesize 排列、求和、归纳}};
+  \node (c1) [right=of p1,draw=teal!70!black,fill=teal!7] {第 1 章\\[-2pt]{\footnotesize 排列与符号}};
+  \node (c2) [right=of c1] {第 2 章\\[-2pt]{\footnotesize 矩阵与递归定义}};
+  \node (c3) [right=of c2] {第 3 章\\[-2pt]{\footnotesize 性质与计算}};
+  \node (c4) [below=11mm of c3] {第 4 章\\[-2pt]{\footnotesize 矩阵乘法与逆}};
+  \node (c5) [right=of c4] {第 5 章\\[-2pt]{\footnotesize 方阵方程组}};
+  \node (c6) [right=of c5] {第 6 章\\[-2pt]{\footnotesize 一般方程组与秩}};
+  \node (c7) [below=11mm of c6] {第 7 章\\[-2pt]{\footnotesize Binet--Cauchy}};
+
+  \draw[arr] (p1) -- (c1);
+  \draw[arr] (c1) -- (c2);
+  \draw[arr] (c2) -- (c3);
+  \draw[arr] (c3) -- (c4);
+  \draw[arr] (c4) -- (c5);
+  \draw[arr] (c5) -- (c6);
+  \draw[arr] (c6) -- (c7);
+\end{tikzpicture}}
+
+\figcaption{图 0.1（TikZ 绘制）}{全书依赖关系。箭头表示建议的阅读顺序：从预备知识开始，沿着第 1 章到第 7 章依次前进。第一次读，按这个顺序走最稳；只想尽快学会计算，可以先读第 2、3、5 章；想弄清秩与一般方程组，再回到第 6 章。}
+
+\medskip
+每章开头都有三个问题。你不必先知道答案；读到章末的“三问回收”，再对照最初的猜想。“停下来猜一猜”是试错的入口；“错误推理”会先走几步看似合理的路，再指出断裂处。看清错误，比多背公式更有用。
+
+\pagestyle{empty}
+\cleardoublepage
+\pagestyle{fancy}
+\tableofcontents
+

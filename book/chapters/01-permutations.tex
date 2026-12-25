@@ -1,0 +1,363 @@
+﻿\chapter{排列、缺项与符号}
+\label{chap:1}
+\markboth{第 1 章\enspace 排列、缺项与符号}{第 1 章\enspace 排列、缺项与符号}
+
+\begin{questionbox}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+  \item 从 $1,2,\dots,n$ 中删去若干个位置后，怎样用一个统一的公式写出剩下的数的新位置？
+  \item 为什么一个排列的“逆序数”能够决定它的奇偶性？
+  \item 交换排列中的两项时，逆序数会怎样变化？为什么这个变化总是奇数？
+\end{enumerate}
+\end{questionbox}
+
+行列式看起来是一大块数表，真正决定它的却是“排列的奇偶性”。这一章先不谈矩阵，只做一件更基础的事：数清楚一个数在删去若干项之后排在第几，并给每个排列配上一个 $+1$ 或 $-1$ 的符号。后面我们会看到，行列式的完全展开式，本质上就是把所有排列的符号按规矩加起来。
+
+\section{缺项定位：删掉几个数以后}
+\label{sec:1-1}
+
+先从一个可以直接手算的小问题开始。
+
+\begin{exbox}{exm:1.1}{删去 $2,6,8$ 之后，$7$ 排在第几？}
+考虑数列
+\[
+  1,2,3,4,5,6,7,8,9,10.
+\]
+删去第 $2,6,8$ 项，也就是删去 $2,6,8$，并且不改变其余数的先后次序，得到
+\[
+  1,3,4,5,7,9,10.
+\]
+原来排在第 $7$ 位的数 $7$，现在排在第 $5$ 位。为什么是 $5$？因为在 $7$ 的前面，原来有 $1,2,3,4,5,6$ 六个位置，其中 $2$ 和 $6$ 被删掉了，所以前移了两位：
+\[
+  7-2=5.
+\]
+同样，$9$ 前面删去了 $2,6,8$ 三个数，所以 $9$ 现在排在第 $9-3=6$ 位；$4$ 前面只删去了 $2$，所以 $4$ 现在排在第 $4-1=3$ 位。
+
+这段计算里真正起作用的不是数的大小，而是“在 $x$ 前面被删掉了几个位置”。把这件事写成一个公式，就是本节的目标。
+\end{exbox}
+
+\begin{defbox}{def:1.2}{$\rho$ 记号}
+设 $i,j$ 是两个整数。定义
+\[
+  \rho(i,j)=
+  \begin{cases}
+    0, & i<j,\\
+    1, & i\ge j.
+  \end{cases}
+\]
+当 $i\ne j$ 时，$\rho(i,j)=1$ 恰好表示 $i>j$；也就是说，$\rho(i,j)$ 在数轴上数的是“$j$ 是否不晚于 $i$”。它只取 $0$ 或 $1$，却正好可以充当“删去位置”的开关。
+\end{defbox}
+
+\begin{guessbox}{停下来猜一猜：删去 $i_1,\dots,i_k$ 后，$x$ 的新位置该长什么样？}
+在 \exmref{1.1} 中，$7$ 的新位置是
+\[
+  7-\bigl(\rho(7,2)+\rho(7,6)+\rho(7,8)\bigr)
+  =7-(1+1+0)=5.
+\]
+注意 $\rho(7,8)=0$，因为 $8$ 在 $7$ 的后面，删掉它不会使 $7$ 前移。你猜这个写法对一般情形也成立吗？
+\end{guessbox}
+
+\begin{thmbox}{thm:1.3}{缺项定位公式}
+设 $n$ 是大于 $1$ 的正整数，数列为
+\[
+  1,2,\dots,n.
+\]
+设 $k<n$，并设 $i_1,i_2,\dots,i_k$ 是 $\{1,2,\dots,n\}$ 中互不相同的 $k$ 个位置。删去第 $i_1,\dots,i_k$ 项，且不改变其余项的前后次序，得到新数列。若 $x$ 是未被删去的项，则 $x$ 在新数列中的位置为
+\[
+  f(x)=x-\bigl(\rho(x,i_1)+\rho(x,i_2)+\cdots+\rho(x,i_k)\bigr).
+  \label{eq:1-1}
+\]
+\end{thmbox}
+
+\begin{proof}
+在原来的数列中，$x$ 的前面有 $x-1$ 个数 $1,2,\dots,x-1$。删去一个位置 $i_t$ 会使 $x$ 前移一位，当且仅当 $i_t<x$；当 $i_t=x$ 时 $x$ 本身被删去，不在讨论范围内；当 $i_t>x$ 时，$i_t$ 在 $x$ 的后面，删去它不影响 $x$ 的位置。因此
+\[
+  \rho(x,i_t)=
+  \begin{cases}
+    1, & i_t<x,\\
+    0, & i_t>x.
+  \end{cases}
+\]
+于是 $\sum_{t=1}^k\rho(x,i_t)$ 正好等于“在 $x$ 前面被删去的位置个数”。原来有 $x-1$ 个数在 $x$ 前面，删去这些位置后还剩 $x-1-\sum_t\rho(x,i_t)$ 个数在 $x$ 前面，所以 $x$ 的新位置是
+\[
+  1+\left(x-1-\sum_{t=1}^k\rho(x,i_t)\right)
+  =x-\sum_{t=1}^k\rho(x,i_t).
+\]
+这正是 \eqref{eq:1-1}。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.58cm,y=0.9cm]
+  \foreach \x in {1,...,10} {
+    \node[circle,draw=inkindigo!45,fill=cream,minimum size=6.5mm,inner sep=0pt] (a\x) at (\x,1.5) {\x};
+  }
+  \foreach \x in {1,...,7} {
+    \node[circle,draw=teal!45,fill=teal!6,minimum size=6.5mm,inner sep=0pt] (b\x) at (\x,0) {};
+  }
+  \foreach \x in {2,6,8} {
+    \draw[coral,thick] (a\x.north west) -- (a\x.south east);
+    \draw[coral,thick] (a\x.north east) -- (a\x.south west);
+    \node[font=\footnotesize\color{coral}] at (\x,2.25) {删};
+  }
+  \foreach \x/\y in {1/1,3/2,4/3,5/4,7/5,9/6,10/7} {
+    \node at (b\y) {\x};
+    \draw[->,thin,teal!65] (a\x.south) -- (b\y.north);
+  }
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror},inkindigo!65] (0.55,2.55) -- (7.45,2.55)
+     node[midway,above=3pt,font=\footnotesize\color{inkindigo}]{原来的 10 个位置};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror},teal!75] (0.55,-0.55) -- (7.45,-0.55)
+     node[midway,below=3pt,font=\footnotesize\color{teal}]{删去后剩下的 7 个数};
+\end{tikzpicture}
+\figcaption{图 1.1（TikZ 绘制）}{缺项定位。红色叉号表示被删去的位置；下方的数被重新排紧，$7$ 从第 $7$ 位来到第 $5$ 位，正是因为它前面删去了 $2$ 和 $6$ 两个位置。}
+\label{fig:1.1}
+\end{figure}
+
+\section{排列与一个定位恒等式}
+\label{sec:1-2}
+
+\begin{defbox}{def:1.4}{排列}
+设 $a_1,a_2,\dots,a_n$ 是 $n$ 个互不相同的文字。把每个下标 $1,2,\dots,n$ 各用一次，排成
+\[
+  a_{i_1},a_{i_2},\dots,a_{i_n},
+\]
+就说这是 $a_1,a_2,\dots,a_n$ 的一个\textbf{排列}。特别地，当 $a_j=j$ 时，$i_1,i_2,\dots,i_n$ 就是 $1,2,\dots,n$ 的一个排列。
+\end{defbox}
+
+例如 $3,1,4,2$ 是 $1,2,3,4$ 的一个排列，而 $3,1,3,2$ 不是，因为 $3$ 出现了两次。排列只关心次序，不关心数的大小。
+
+在继续之前，先证明一个关于“最后一项”的恒等式。它看起来有些突兀，但在证明排列的符号与逆序数的关系时会反复用到。
+
+\begin{thmbox}{thm:1.5}{末项前面有几个比它小的数}
+设 $i_1,i_2,\dots,i_n$ 是 $1,2,\dots,n$ 的一个排列。则
+\[
+  \rho(i_n,i_1)+\rho(i_n,i_2)+\cdots+\rho(i_n,i_{n-1})=i_n-1.
+  \label{eq:1-2}
+\]
+其中当 $n=1$ 时左边的和理解为 $0$。
+\end{thmbox}
+
+\begin{proof}
+$\rho(i_n,i_t)=1$ 当且仅当 $i_n\ge i_t$。因为排列中的各项互不相同，这等价于 $i_n>i_t$。所以左边数的是“在 $i_n$ 左边且比 $i_n$ 小的项的个数”。
+
+在 $1,2,\dots,n$ 中，比 $i_n$ 小的数一共有 $i_n-1$ 个：$1,2,\dots,i_n-1$。因为 $i_n$ 是整个排列的最后一项，其余 $n-1$ 个数 $i_1,\dots,i_{n-1}$ 全部位于它的左边。那 $i_n-1$ 个比 $i_n$ 小的数都在这 $n-1$ 个数之中，所以全都在 $i_n$ 的左边。于是左边恰好有 $i_n-1$ 个这样的数，即 \eqref{eq:1-2} 成立。
+\end{proof}
+
+\section{逆序数、符号与奇偶性}
+\label{sec:1-3}
+
+\begin{defbox}{def:1.6}{逆序数与整数列的符号}
+设 $c_1,c_2,\dots,c_n$ 是一个各项互不相同的实数（或整数）列。
+
+\textbf{逆序数} $\tau(c_1,\dots,c_n)$ 定义为满足
+\[
+  1\le p<q\le n,\qquad c_p>c_q
+\]
+的有序对 $(p,q)$ 的个数。
+
+\textbf{符号}定义为
+\[
+  s(c_1,\dots,c_n)=\prod_{1\le p<q\le n}\operatorname{sgn}(c_q-c_p),
+\]
+其中
+\[
+  \operatorname{sgn}(x)=
+  \begin{cases}
+    1, & x>0,\\
+    0, & x=0,\\
+    -1, & x<0.
+  \end{cases}
+\]
+当各项互不相同时，每个因子 $\operatorname{sgn}(c_q-c_p)$ 等于 $1$（若 $c_p<c_q$）或 $-1$（若 $c_p>c_q$）。因此 $s(c_1,\dots,c_n)$ 是若干个 $\pm1$ 的乘积。
+\end{defbox}
+
+\begin{guessbox}{停下来猜一猜：$s(c_1,\dots,c_n)$ 等于什么？}
+每个逆序对 $(p,q)$ 贡献一个因子 $-1$，其余因子贡献 $1$。你猜
+\[
+  s(c_1,\dots,c_n)=(-1)^{\tau(c_1,\dots,c_n)}
+\]
+是否成立？如果成立，符号就完全由逆序数的奇偶性决定。
+\end{guessbox}
+
+\begin{thmbox}{thm:1.7}{符号就是逆序数的奇偶性}
+设 $c_1,c_2,\dots,c_n$ 是各项互不相同的整数列。则
+\[
+  s(c_1,c_2,\dots,c_n)=(-1)^{\tau(c_1,c_2,\dots,c_n)}.
+\]
+特别地，当 $i_1,i_2,\dots,i_n$ 是 $1,2,\dots,n$ 的一个排列时，
+\[
+  s(i_1,i_2,\dots,i_n)=(-1)^{\tau(i_1,i_2,\dots,i_n)}.
+\]
+\end{thmbox}
+
+\begin{proof}
+在乘积
+\[
+  s(c_1,\dots,c_n)=\prod_{1\le p<q\le n}\operatorname{sgn}(c_q-c_p)
+\]
+中，因为各项互不相同，每个因子等于 $1$ 或 $-1$。因子等于 $-1$ 恰好发生在 $c_q-c_p<0$，即 $c_p>c_q$ 时；这样的有序对 $(p,q)$ 的个数正是 $\tau(c_1,\dots,c_n)$。于是乘积中有 $\tau$ 个 $-1$，其余都是 $1$，故乘积等于 $(-1)^\tau$。
+\end{proof}
+
+\begin{lemmabox}{lem:1.8}{相邻交换改变逆序数的奇偶性}
+设 $c_1,\dots,c_n$ 各项互不相同。交换其中相邻的两项 $c_k$ 与 $c_{k+1}$，其余各项不动，得到 $c'_1,\dots,c'_n$。则
+\[
+  s(c')=-s(c).
+\]
+等价地，$\tau(c')$ 与 $\tau(c)$ 奇偶性相反。
+\end{lemmabox}
+
+\begin{proof}
+记交换前的列为 $c$，交换后的列为 $c'$。只有两个位置上的数发生了变化：
+\[
+  c'_k=c_{k+1},\qquad c'_{k+1}=c_k.
+\]
+比较 $s(c)$ 与 $s(c')$ 的定义中的乘积。对于不含下标 $k$ 或 $k+1$ 的因子，或者同时含 $k$ 和 $k+1$ 的因子，乘积不受影响；真正可能改变的，是形如 $(k,j)$ 或 $(k+1,j)$（$j\notin\{k,k+1\}$）的因子。但 $c_k$ 与 $c_{k+1}$ 只是交换了位置，它们与任何第三个数 $c_j$（$j<k$ 或 $j>k+1$）的大小关系并没有改变：在两种排列中，都恰好有一个因子记录 $c_k$ 与 $c_j$ 的差的符号，另一个记录 $c_{k+1}$ 与 $c_j$ 的差的符号，乘积不变。
+
+唯一真正改变的是 $c_k$ 与 $c_{k+1}$ 之间的因子 $\operatorname{sgn}(c_{k+1}-c_k)$，它被换成了 $\operatorname{sgn}(c_k-c_{k+1})$。因为两数不相等，这两个符号一正一负，互为相反数。因此
+\[
+  s(c')=-s(c).
+\]
+再由 \thmref{1.7}，$s(c')=(-1)^{\tau(c')}$，$s(c)=(-1)^{\tau(c)}$，于是 $(-1)^{\tau(c')}=-(-1)^{\tau(c)}$，即 $\tau(c')$ 与 $\tau(c)$ 奇偶性相反。
+\end{proof}
+
+\begin{exbox}{exm:1.9}{排列 $3,1,4,2$ 的逆序数与符号}
+在 $3,1,4,2$ 中，逐个数逆序对：
+\[
+  (3,1),\quad (3,2),\quad (4,2).
+\]
+一共 $3$ 个，所以 $\tau=3$，符号为
+\[
+  s(3,1,4,2)=(-1)^3=-1.
+\]
+也可以用相邻交换来检查。从 $1,2,3,4$ 出发，只做相邻交换：
+\[
+  1,2,3,4
+  \to 1,3,2,4
+  \to 3,1,2,4
+  \to 3,1,4,2.
+\]
+共 $3$ 次相邻交换，每次使符号变号一次，所以最终符号为 $(-1)^3=-1$，与逆序数计算一致。
+\end{exbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.05cm]
+  \foreach \p in {1,...,4} {
+    \node[circle,draw=inkindigo!45,fill=cream,minimum size=6mm,inner sep=0pt] (top\p) at (\p,2.1) {};
+    \node[circle,draw=teal!45,fill=teal!6,minimum size=6mm,inner sep=0pt] (bot\p) at (\p,0) {};
+    \draw[rulegray,dashed] (\p,1.95) -- (\p,0.15);
+  }
+  \node at (top1) {$1$}; \node at (top2) {$2$}; \node at (top3) {$3$}; \node at (top4) {$4$};
+  \node at (bot1) {$3$}; \node at (bot2) {$1$}; \node at (bot3) {$4$}; \node at (bot4) {$2$};
+  \draw[coral,thick] (top1) -- (bot3);
+  \draw[coral,thick] (top2) -- (bot1);
+  \draw[teal!75,thick] (top3) -- (bot2);
+  \draw[teal!75,thick] (top4) -- (bot4);
+  \node[align=left,anchor=west,font=\small] at (5.0,1.9) {交叉点：$(1,2)$，$(1,4)$，$(3,4)$};
+  \node[align=left,anchor=west,font=\small] at (5.0,1.35) {逆序对：$(3,1)$，$(3,2)$，$(4,2)$};
+  \node[align=left,anchor=west,font=\small] at (5.0,0.8) {$\tau=3$，$s=(-1)^3=-1$};
+  \node[anchor=west,font=\footnotesize\color{softgray}] at (0.55,2.62) {自然顺序};
+  \node[anchor=west,font=\footnotesize\color{softgray}] at (0.55,-0.38) {排列 $3,1,4,2$};
+  \node[anchor=west,font=\footnotesize\color{softgray}] at (5.0,0.15) {红色：与上方自然顺序交叉的弧};
+\end{tikzpicture}
+\figcaption{图 1.2（TikZ 绘制）}{排列的弧图。把自然顺序 $1,2,3,4$ 放在上面，把排列 $3,1,4,2$ 放在下面，用线段连接同一个数。两条线段的交叉点恰好对应一个逆序对；这里有三处交叉，所以逆序数为 $3$，符号为 $-1$。}
+\label{fig:1.2}
+\end{figure}
+
+\begin{warnbox}{错误推理：交换两项，逆序数只改变 $1$？}
+“交换排列里的两个数，只会让这两个数之间的一对次序反过来，所以逆序数应该改变 $1$。”
+
+这句话的前半段听起来很自然：交换 $c_p$ 与 $c_q$，的确只有它们两个的相互次序直接反了。但顺着算一个具体例子就会发现不对。取
+\[
+  1,2,3,4 \quad\longrightarrow\quad 4,2,3,1,
+\]
+交换了 $1$ 和 $4$。左边的逆序数是 $0$；右边 $4$ 与 $2,3,1$ 都构成逆序，$2$ 与 $1$ 构成逆序，$3$ 与 $1$ 构成逆序，共 $5$ 个。逆序数改变了 $5$，不是 $1$。
+
+错在哪里？交换 $c_p$ 与 $c_q$ 时，除了这一对本身，$c_p$ 与夹在它们之间的每个数的大小关系也全部反了过来，$c_q$ 与这些数的大小关系同样全部反了过来。若两项之间有 $m=q-p-1$ 个数，逆序数的改变量是
+\[
+  1+2m,
+\]
+这是一个奇数，但不一定是 $1$。例如 $p=1,q=4$ 时 $m=2$，改变量为 $1+4=5$。
+
+正确的结论是：任意交换两项都会改变排列的奇偶性，因为任意交换都可以分解成奇数次相邻交换；但改变的具体数目取决于两项之间隔了多少个数。\lemref{1.8} 只对相邻交换断言“改变量为奇数”，并没有断言它等于 $1$。
+\end{warnbox}
+
+\begin{answerbox}{逐条回收章首三问}
+\textbf{1. 缺项后怎样定位？} 用 $\rho$ 记号。删去位置 $i_1,\dots,i_k$ 后，未被删去的 $x$ 的新位置是
+\[
+  x-\sum_{t=1}^k\rho(x,i_t),
+\]
+因为每一项 $\rho(x,i_t)$ 恰好记录了位置 $i_t$ 是否在 $x$ 前面。这就是 \thmref{1.3}。
+
+\medskip
+\textbf{2. 逆序数为什么决定奇偶性？} 因为符号 $s(c_1,\dots,c_n)$ 是 $\prod_{p<q}\operatorname{sgn}(c_q-c_p)$，每个逆序对贡献一个 $-1$，其余因子为 $1$，所以 $s=(-1)^\tau$，见 \thmref{1.7}。
+
+\medskip
+\textbf{3. 交换两项时逆序数怎样变化？} 相邻交换使逆序数的奇偶性翻转（\lemref{1.8}），所以任意交换两项也翻转奇偶性，只是具体改变量可能是 $1,5,9,\dots$ 中的某一个，并不总是 $1$。
+\end{answerbox}
+
+\exerciseheading{1}
+
+\begin{enumerate}[label=\textbf{1.\arabic*},leftmargin=3.1em,itemsep=0.55em]
+  \item \label{ex:1.1} 对数列 $1,2,\dots,9$，删去第 $2,5,8$ 项。设剩下的数构成数列 $B$。用 $\rho$ 公式计算 $7$ 在 $B$ 中的位置，并直接写出 $B$ 验证。
+  \item \label{ex:1.2} 写出排列 $5,2,4,1,3$ 的全部逆序对，计算其逆序数与符号。
+  \item \label{ex:1.3} 利用相邻交换证明：任意交换排列中的两项，排列的奇偶性一定改变。
+  \item \label{ex:1.4} 设排列为 $n,n-1,\dots,2,1$。证明它的逆序数为 $\frac{n(n-1)}2$，并讨论它的符号何时为 $+1$。
+  \item \label{ex:1.5} 判断下列说法是否正确，并说明理由：“交换排列中的任意两项，逆序数一定改变 $1$。”若不对，请给出一个逆序数改变 $5$ 的例子。
+  \item \label{ex:1.6} 对数列 $1,2,\dots,7$，删去第 $1,3,4$ 项。用 \thmref{1.3} 的公式计算 $6$ 的新位置，并直接写出剩下的数列核对。
+\end{enumerate}
+
+\solutionheading{1}
+
+\solitem{1.1}
+删去的位置是 $2,5,8$。由 \thmref{1.3}，
+\[
+  f(7)=7-\bigl(\rho(7,2)+\rho(7,5)+\rho(7,8)\bigr)
+      =7-(1+1+0)=5.
+\]
+直接写出剩下的数列：
+\[
+  1,3,4,6,7,9.
+\]
+$7$ 确实排在第 $5$ 位，与公式一致。
+
+\solitem{1.2}
+按 $p<q$ 逐对比较。$5$ 后面比 $5$ 小的有 $2,4,1,3$，共 $4$ 个；$2$ 后面比 $2$ 小的有 $1$，共 $1$ 个；$4$ 后面比 $4$ 小的有 $1,3$，共 $2$ 个；$1$ 后面没有比它小的；$3$ 后面没有数。因此
+\[
+  \tau=4+1+2=7.
+\]
+全部逆序对为
+\[
+  (5,2),(5,4),(5,1),(5,3),(2,1),(4,1),(4,3).
+\]
+符号为 $s=(-1)^7=-1$。
+
+\solitem{1.3}
+任意交换排列中的两项 $c_p$ 与 $c_q$（设 $p<q$）。先看它们中间隔了 $m=q-p-1$ 项。把 $c_q$ 依次与它左边的相邻项交换，直到到达位置 $p$，需要 $m+1$ 次相邻交换；再把 $c_p$（它现在在位置 $p+1$）依次向右交换 $m$ 次，到达位置 $q$。总计
+\[
+  (m+1)+m=2m+1
+\]
+次相邻交换，是奇数次。由 \lemref{1.8}，每次相邻交换都使符号变号，奇数次后符号变为相反数，所以排列的奇偶性改变。
+
+\solitem{1.4}
+在排列 $n,n-1,\dots,2,1$ 中，任取 $p<q$，左边的数 $n-p+1$ 大于右边的数 $n-q+1$，所以每一对 $(p,q)$ 都是逆序对。这样的有序对共有
+\[
+  \binom n2=\frac{n(n-1)}2
+\]
+个，故 $\tau=\frac{n(n-1)}2$。符号为 $(-1)^{n(n-1)/2}$，它等于 $+1$ 当且仅当 $\frac{n(n-1)}2$ 为偶数，即 $n\equiv0$ 或 $1\pmod 4$。
+
+\solitem{1.5}
+说法不正确。取 $1,2,3,4$，交换 $1$ 与 $4$ 得 $4,2,3,1$。前者逆序数为 $0$，后者逆序数为 $5$，改变了 $5$，不是 $1$。原因如 \lemref{1.8} 后的错误推理所说：交换两项时，这两项与中间各项的大小关系也会同时反转；正确的结论只是改变量为奇数。
+
+\solitem{1.6}
+删去的位置是 $1,3,4$。由公式
+\[
+  f(6)=6-\bigl(\rho(6,1)+\rho(6,3)+\rho(6,4)\bigr)
+      =6-(1+1+1)=3.
+\]
+剩下的数列为
+\[
+  2,5,6,7,
+\]
+$6$ 排在第 $3$ 位，与计算一致。
+
+

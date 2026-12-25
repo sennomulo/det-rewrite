@@ -1,0 +1,510 @@
+\chapter{Binet--Cauchy 公式与最后一课}\label{chap:7}
+\markboth{第 7 章\enspace Binet--Cauchy 公式与最后一课}{第 7 章\enspace Binet--Cauchy 公式与最后一课}
+
+\begin{questionbox}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+  \item 当 $A,B$ 不是同阶方阵时，$\det(BA)$ 与 $\det(AB)$ 还能用行列式的乘积计算吗？
+  \item 为什么把一个矩阵乘上可逆矩阵，甚至只作初等行变换，矩阵的秩不会改变？
+  \item 学完行列式以后，下一步应当读什么？常见的记号差异有哪些？
+\end{enumerate}
+\end{questionbox}
+
+第 4 章证明了方阵乘积的行列式公式 $\det(BA)=\det B\det A$。这个公式要求 $B,A$ 都是同阶方阵，因为只有方阵才有行列式。如果 $A$ 是 $m\times n$、$B$ 是 $n\times m$，那么 $BA$ 是 $n$ 阶方阵，而 $AB$ 是 $m$ 阶方阵；两者不一定同阶，却仍然满足一个漂亮的求和公式。这就是 Binet--Cauchy 公式。它也是第 6 章里“行变换不改变秩”的证明工具。
+
+\clearpage
+\section{Binet--Cauchy 公式}\label{sec:7-1}
+
+\begin{exbox}{exm:7.1}{两个不同尺寸的乘积}
+设
+\[
+  A=\begin{bmatrix}1&3&5\\2&4&6\end{bmatrix},\qquad
+  B=\begin{bmatrix}7&10\\8&11\\9&12\end{bmatrix}.
+\]
+$A$ 是 $2\times3$，$B$ 是 $3\times2$。直接计算：
+\[
+  AB=\begin{bmatrix}76&103\\100&136\end{bmatrix},\qquad
+  BA=\begin{bmatrix}27&61&95\\30&68&106\\33&75&117\end{bmatrix}.
+\]
+于是
+\[
+  \det(AB)=76\cdot136-100\cdot103=10336-10300=36.
+\]
+而 $BA$ 是 $3$ 阶方阵。直接按定义计算较繁，但很快会看到 $\det(BA)=0$，因为 $BA$ 的列都是 $B$ 的三列的线性组合，而 $B$ 只有两列可独立变化。
+
+$AB$ 的行列式可以用 $A$ 的三个 $2$ 阶子式与 $B$ 对应的三个 $2$ 阶子式之和得到：
+\[
+  \begin{aligned}
+    \det(AB)
+    &=\begin{vmatrix}1&3\\2&4\end{vmatrix}
+      \begin{vmatrix}7&10\\8&11\end{vmatrix}
+     +\begin{vmatrix}1&5\\2&6\end{vmatrix}
+      \begin{vmatrix}7&10\\9&12\end{vmatrix}\\
+    &\qquad+\begin{vmatrix}3&5\\4&6\end{vmatrix}
+      \begin{vmatrix}8&11\\9&12\end{vmatrix}\\
+    &=(-2)(-3)+(-4)(-6)+(-2)(-3)\\
+    &=6+24+6=36.
+  \end{aligned}
+\]
+这里，三个乘积分别是 $J=\{1,2\}$、$\{1,3\}$、$\{2,3\}$ 对应的项。
+\end{exbox}
+
+\begin{guessbox}{停下来猜一猜：矩形乘积的“展开”是什么样？}
+在 \exmref{7.1} 中，$A$ 有 $3$ 列，$B$ 有 $3$ 行，而乘积只需选出 $2$ 列、$2$ 行。你猜一般公式是不是：从 $1,\dots,m$ 中选出 $n$ 个下标 $j_1<\cdots<j_n$，把 $B$ 的这 $n$ 列作成的行列式与 $A$ 的这 $n$ 行作成的行列式相乘，再对所有选法求和？如果 $n>m$，还能选出 $n$ 个下标吗？
+\end{guessbox}
+
+\begin{thmbox}{thm:7.2}{Binet--Cauchy 公式}
+设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $n\times m$ 矩阵。则 $BA$ 是 $n$ 阶方阵。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 若 $n>m$，则 $\det(BA)=0$。
+  \item 若 $n\le m$，则
+  \[
+    \begin{aligned}
+      \det(BA)
+      &=\sum_{1\le j_1<j_2<\cdots<j_n\le m}
+        \det\bigl(B[\{1,\dots,n\},\{j_1,\dots,j_n\}]\bigr)\\
+      &\qquad\cdot
+        \det\bigl(A[\{j_1,\dots,j_n\},\{1,\dots,n\}]\bigr).
+    \end{aligned}
+    \label{eq:7-1}
+  \]
+  特别地，若 $n=m$，则只有 $j_1,\dots,j_n=1,\dots,n$ 这一种选择，于是
+  \[
+    \det(BA)=\det B\,\det A.
+  \]
+\end{enumerate}
+\end{thmbox}
+
+在证明之前，先把重排行列与子阵展开这两件工具写清楚。
+
+\begin{lemmabox}{lem:7.3}{列重排与子阵的完全展开}
+\textup{(a)} 设 $C$ 是 $n\times m$ 矩阵，列依次为 $c_1,\dots,c_m$。若 $k_1,\dots,k_n$ 是 $1,\dots,m$ 中互不相同的整数，而 $j_1<\cdots<j_n$ 是它们的递增排列，则
+\[
+  \det[c_{k_1},c_{k_2},\dots,c_{k_n}]
+  =s(k_1,k_2,\dots,k_n)\,
+   \det[c_{j_1},c_{j_2},\dots,c_{j_n}],
+\]
+其中 $s(k_1,\dots,k_n)$ 是 \defref{1.6} 定义的符号。
+
+\textup{(b)} 设 $D$ 是 $m\times n$ 矩阵，$m\ge n$，并取 $n$ 行 $i_1<\cdots<i_n$。记 $d_{i,j}$ 为 $D$ 的第 $(i,j)$ 元，则
+\[
+  \det D[\{i_1,\dots,i_n\},\{1,\dots,n\}]
+  =\sum_{(k_1,\dots,k_n)}
+    s(k_1,\dots,k_n)\,d_{k_1,1}d_{k_2,2}\cdots d_{k_n,n},
+\]
+其中求和遍历 $(i_1,\dots,i_n)$ 的所有排列 $(k_1,\dots,k_n)$。
+\end{lemmabox}
+
+\begin{proof}
+(a) 把一个排列用相邻交换变成递增次序。每次相邻交换把两列互换，由 \thmref{3.8}(1) 行列式变号。所需相邻交换次数的奇偶性等于序列 $(k_1,\dots,k_n)$ 的逆序数奇偶性；由 \thmref{1.7}，符号为 $s(k_1,\dots,k_n)$。所以结论成立。
+
+(b) 记 $H=D[\{i_1,\dots,i_n\},\{1,\dots,n\}]$。对 $H$ 使用完全展开式 \thmref{2.9}：
+\[
+  \det H=\sum_{\sigma\in S_n}s(\sigma)\,
+  h_{1,\sigma(1)}h_{2,\sigma(2)}\cdots h_{n,\sigma(n)}.
+\]
+按定义 $h_{t,u}=d_{i_t,u}$。令 $k_u=i_{\sigma^{-1}(u)}$。当 $\sigma$ 遍历 $S_n$ 时，$(k_1,\dots,k_n)$ 遍历 $(i_1,\dots,i_n)$ 的所有排列，而且
+\[
+  h_{1,\sigma(1)}\cdots h_{n,\sigma(n)}
+  =d_{k_1,1}d_{k_2,2}\cdots d_{k_n,n}.
+\]
+由于 $i_1<\cdots<i_n$，把下标 $i_t$ 统一替换为 $t$ 不改变逆序关系，所以 $s(\sigma)=s(k_1,\dots,k_n)$。于是得到所要的展开式。
+\end{proof}
+
+\begin{proof}[定理 \thmref{7.2} 的证明]
+记 $B$ 的列为 $b_1,\dots,b_m$，$A$ 的列为 $a_1,\dots,a_n$。由矩阵乘法的列视图 \thmref{4.4}，$BA$ 的第 $j$ 列是
+\[
+  Ba_j=\sum_{k=1}^m a_{k,j}b_k,
+  \qquad a_j=(a_{1,j},\dots,a_{m,j})^{\mathrm T}.
+\]
+对 $n$ 个列逐个使用多线性：
+\[
+  \begin{aligned}
+    \det(BA)
+    &=\det\left[\sum_{k_1=1}^m a_{k_1,1}b_{k_1},\,
+                 \dots,\,
+                 \sum_{k_n=1}^m a_{k_n,n}b_{k_n}\right]\\
+    &=\sum_{1\le k_1,\dots,k_n\le m}
+      a_{k_1,1}\cdots a_{k_n,n}\,
+      \det[b_{k_1},\dots,b_{k_n}].
+  \end{aligned}
+\]
+若某个 $k_p=k_q$（$p\ne q$），右边相应矩阵有两列相同，由交错性其行列式为 $0$，对应项为零。
+
+(1) 若 $n>m$，由抽屉原理，任意 $n$ 个下标 $k_1,\dots,k_n\in\{1,\dots,m\}$ 中必有两个相同，所以所有项都为零，$\det(BA)=0$。
+
+(2) 设 $n\le m$。只需保留 $k_1,\dots,k_n$ 互不相同的项。按其递增排列 $J=\{j_1<\cdots<j_n\}$ 分组。对固定的 $J$，$k_1,\dots,k_n$ 遍历 $J$ 的所有排列。由 \lemref{7.3}(a)，
+\[
+  \det[b_{k_1},\dots,b_{k_n}]
+  =s(k_1,\dots,k_n)\det[b_{j_1},\dots,b_{j_n}].
+\]
+于是
+\[
+  \begin{aligned}
+    \det(BA)
+    &=\sum_{J}\det[b_{j_1},\dots,b_{j_n}]
+      \sum_{(k_1,\dots,k_n)\text{ 是 }J\text{ 的排列}}
+      s(k_1,\dots,k_n)a_{k_1,1}\cdots a_{k_n,n}.
+  \end{aligned}
+\]
+对每个 $J$，右端的内层和正好是 $\det A[J,\{1,\dots,n\}]$，这是 \lemref{7.3}(b) 取 $D=A$、$I=J$ 的结果。而 $\det[b_{j_1},\dots,b_{j_n}]=\det B[\{1,\dots,n\},J]$。所以得到 \eqref{eq:7-1}。若 $n=m$，唯一的 $J$ 是 $\{1,\dots,n\}$，于是 $\det(BA)=\det B\det A$。
+\end{proof}
+
+\begin{exbox}{exm:7.4}{方阵可交换吗？行列式可交换吗？}
+设
+\[
+  A=\begin{bmatrix}3&2\\10&7\end{bmatrix},\qquad
+  B=\begin{bmatrix}5&4\\11&9\end{bmatrix}.
+\]
+直接计算得
+\[
+  AB=\begin{bmatrix}37&30\\127&103\end{bmatrix},\qquad
+  BA=\begin{bmatrix}55&38\\123&85\end{bmatrix},
+\]
+所以 $AB\ne BA$，矩阵乘法一般不可交换。但
+\[
+  \det A=3\cdot7-2\cdot10=1,\qquad
+  \det B=5\cdot9-4\cdot11=1.
+\]
+由 \thmref{7.2} 的 $n=m$ 情形，
+\[
+  \det(AB)=\det A\det B=1,\qquad
+  \det(BA)=\det B\det A=1.
+\]
+虽然两个矩阵不同，它们的行列式却相同。这是因为数的乘法可以交换：$\det A\det B=\det B\det A$。
+\end{exbox}
+
+\section{一般子式形式与分块行列式}\label{sec:7-2}
+
+Binet--Cauchy 公式还可以写成更一般的形式：乘积矩阵的任意子式，等于两个因子的对应子式的乘积之和。
+
+\begin{thmbox}{thm:7.5}{一般 Cauchy--Binet 公式}
+设 $M$ 是 $m\times p$ 矩阵，$N$ 是 $p\times n$ 矩阵。取行集 $I\subseteq\{1,\dots,m\}$ 与列集 $J\subseteq\{1,\dots,n\}$，并设 $|I|=|J|=r\ge1$。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 若 $r>p$，则 $\det((MN)[I,J])=0$；
+  \item 若 $r\le p$，则
+  \[
+    \det((MN)[I,J])
+    =\sum_{\substack{K\subseteq\{1,\dots,p\}\\ |K|=r}}
+      \det(M[I,K])\,\det(N[K,J]).
+    \label{eq:7-2}
+  \]
+\end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+记 $B=M[I,\{1,\dots,p\}]$，这是 $r\times p$ 矩阵；记 $A=N[\{1,\dots,p\},J]$，这是 $p\times r$ 矩阵。则 $BA=(MN)[I,J]$ 是 $r$ 阶方阵。把 \thmref{7.2} 中的 $n$ 换成 $r$、$m$ 换成 $p$，直接得到结论。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.78cm]
+  \node[font=\small\bfseries\color{inkindigo}] at (0,3.15) {$B$ 的列索引};
+  \node[font=\small\bfseries\color{inkindigo}] at (6.4,3.15) {$A$ 的行索引};
+  \foreach \i in {1,2,3,4,5} {
+    \node[circle,draw=rulegray,fill=cream,minimum size=6.6mm,inner sep=0pt] (L\i) at (0,2.4-0.78*\i) {\i};
+    \node[circle,draw=rulegray,fill=cream,minimum size=6.6mm,inner sep=0pt] (R\i) at (6.4,2.4-0.78*\i) {\i};
+  }
+  \node[draw=inkindigo!45,rounded corners=2.5mm,fill=cream,align=center,inner sep=5pt] (mid) at (3.2,0)
+    {\textbf{选取同一个下标集} $J$};
+  \foreach \i in {2,4,5} {
+    \node[circle,draw=teal!80!black,fill=teal!18,minimum size=6.6mm,inner sep=0pt,thick] at (L\i) {\i};
+    \node[circle,draw=amber!80!black,fill=amber!18,minimum size=6.6mm,inner sep=0pt,thick] at (R\i) {\i};
+  }
+  \foreach \i in {2,4,5} {
+    \draw[->,thick,teal!75,shorten >=2pt,shorten <=2pt] (L\i.east) -- (mid.west);
+    \draw[->,thick,amber!80!black,shorten >=2pt,shorten <=2pt] (mid.east) -- (R\i.west);
+  }
+  \node[anchor=north,font=\footnotesize,align=center] at (0,-1.85)
+    {$B$ 取第 $J$ 列，得 $B[1..n,J]$};
+  \node[anchor=north,font=\footnotesize,align=center] at (6.4,-1.85)
+    {$A$ 取第 $J$ 行，得 $A[J,1..n]$};
+  \node[anchor=north,font=\small\color{teal!75!black},align=center] at (3.2,-2.55)
+    {$J$ 遍历所有 $\binom{m}{n}$ 种选法；每项为两个子式之积};
+\end{tikzpicture}
+\figcaption{图 7.1（TikZ 绘制）}{Binet--Cauchy 公式的组合结构。对每个大小为 $n$ 的下标集 $J$，同时从 $B$ 的 $m$ 列中选出第 $J$ 列、从 $A$ 的 $m$ 行中选出第 $J$ 行，把两个 $n$ 阶子式相乘，最后对所有 $J$ 求和。当 $n>m$ 时根本选不出这样的 $J$，所以和为 $0$。}
+\label{fig:7.1}
+\end{figure}
+
+\begin{corbox}{cor:7.6}{分块三角矩阵的行列式}
+设 $A$ 是 $n$ 阶方阵，$D$ 是 $t$ 阶方阵，$C$ 是 $n\times t$ 矩阵，$0$ 是 $t\times n$ 零矩阵。则
+\[
+  \det\begin{bmatrix}A&C\\0&D\end{bmatrix}
+  =\det A\,\det D.
+\]
+类似地，$\det\begin{bmatrix}A&0\\C&D\end{bmatrix}=\det A\,\det D$。
+\end{corbox}
+
+\begin{proof}
+对矩阵
+\[
+  M=\begin{bmatrix}A&C\\0&D\end{bmatrix}
+\]
+使用多行展开的 Laplace 公式 \thmref{2.10}，取前 $n$ 行。设列集 $J$ 的大小为 $n$；对应的项是 $\pm\det M[I,J]\det M[I^c,J^c]$。若 $J\ne\{1,\dots,n\}$，则 $J$ 漏掉了前 $n$ 列中的至少一列，于是补集 $J^c$ 含有这一列；而 $M$ 的前 $n$ 列在后 $t$ 行中全为 $0$，所以 $M[I^c,J^c]$ 有一列全为零，其行列式为 $0$。于是只剩下 $J=\{1,\dots,n\}$ 这一项；此时两个子阵分别是 $A$ 与 $D$，符号为 $(-1)^{2(1+\cdots+n)}=1$，故行列式为 $\det A\det D$。下三角分块的情形把行列式转置即可。
+\end{proof}
+
+\section{秩在初等变换下不变}\label{sec:7-3}
+
+现在可以补上第 6 章留下的证明。
+
+\begin{thmbox}{thm:7.7}{初等行变换与列变换不改变秩}
+设 $A$ 是 $m\times n$ 矩阵。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item 若 $P$ 是可逆的 $m$ 阶方阵，则 $\operatorname{rank}(PA)=\operatorname{rank}A$。
+  \item 若 $Q$ 是可逆的 $n$ 阶方阵，则 $\operatorname{rank}(AQ)=\operatorname{rank}A$。
+  \item 交换两行、用非零数乘某一行、把一行的 $k$ 倍加到另一行，都不改变秩。交换两列、倍乘一列、把一列的 $k$ 倍加到另一列，也不改变秩。
+\end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+(1) 设 $k$ 是正整数。由一般 Cauchy--Binet 公式 \eqref{eq:7-2}，对任意 $k$ 行集 $I$ 与 $k$ 列集 $J$，
+\[
+  \det((PA)[I,J])
+  =\sum_{\substack{K\subseteq\{1,\dots,m\}\\ |K|=k}}
+    \det(P[I,K])\,\det(A[K,J]).
+\]
+如果 $A$ 的所有 $k$ 阶子式都为零，那么右边每一项都含因子 $0$，所以 $PA$ 的所有 $k$ 阶子式也都为零。
+
+设 $\operatorname{rank}A=r$。取 $k=r+1$，由 \thmref{6.4} 的定义，$A$ 的所有 $r+1$ 阶子式为零，故 $PA$ 的所有 $r+1$ 阶子式也为零。由 \lemref{6.3}，$PA$ 没有更高阶的非零子式，所以 $\operatorname{rank}(PA)\le r$。
+
+反过来，$A=P^{-1}(PA)$。把上述论证中的 $A$ 换成 $PA$、把 $P$ 换成 $P^{-1}$，得到 $\operatorname{rank}A\le\operatorname{rank}(PA)$。两边合起来，$\operatorname{rank}(PA)=\operatorname{rank}A$。
+
+(2) 转置不改变秩：由 \thmref{3.6}，$\det (A^{\mathrm T})= \det A$，所以 $A$ 与 $A^{\mathrm T}$ 的非零子式阶数完全相同。又有 $(AQ)^{\mathrm T}=Q^{\mathrm T}A^{\mathrm T}$，且 $Q$ 可逆时 $Q^{\mathrm T}$ 也可逆。对 $A^{\mathrm T}$ 使用 (1)，得
+\[
+  \operatorname{rank}(AQ)=\operatorname{rank}((AQ)^{\mathrm T})
+  =\operatorname{rank}(Q^{\mathrm T}A^{\mathrm T})
+  =\operatorname{rank}(A^{\mathrm T})=\operatorname{rank}A.
+\]
+
+(3) 交换两行、把一行的非零数倍加到另一行，都是左乘一个可逆的初等方阵；用非零数乘某一行也是左乘可逆方阵。由 (1)，这些操作不改变秩。列操作是右乘可逆的初等方阵，由 (2) 不改变秩。
+\end{proof}
+
+\begin{notebox}{为什么阶梯形的主元个数就是秩}
+设行阶梯形矩阵 $E$ 有 $p$ 个主元，位于行 $r_1<\cdots<r_p$ 与列 $c_1<\cdots<c_p$。取这些行与这些列，得到一个 $p$ 阶子阵；它的主对角线正是 $p$ 个非零主元，主对角线以下全为零，所以行列式等于主元之积，不为零。故 $\operatorname{rank}E\ge p$。
+
+另一方面，任意 $p+1$ 列中必有一列不是主元列；在行阶梯形中，非主元列是它前面若干主元列的线性组合（由阶梯结构逐行回代可得），于是这 $p+1$ 列线性相关，任取 $p+1$ 行所得的行列式为零。所以 $\operatorname{rank}E\le p$。因此 $\operatorname{rank}E=p$。结合 \thmref{7.7}，这就是第 6 章消元法求秩的依据。
+\end{notebox}
+
+于是，第 6 章末尾的算法得到了完整证明：把增广矩阵化为行阶梯形，数主元，就同时得到系数矩阵的秩与增广矩阵的秩，再由 \thmref{6.8} 判断有解、无解、唯一解或无穷多解。
+
+\begin{warnbox}{错误推理：$AB$ 与 $BA$ 都是方阵，所以 $\det(AB)=\det(BA)$？}
+“$AB$ 是方阵，$BA$ 也是方阵，方阵都有行列式。既然 \thmref{4.5} 给出 $\det(AB)=\det A\det B$，那么把顺序换一下也应当相等，所以 $\det(AB)=\det(BA)$。”
+
+在 \exmref{7.4} 中 $A,B$ 都是 $2$ 阶方阵，这个结论确实成立。但若 $A$ 是 $2\times3$、$B$ 是 $3\times2$，那么 $AB$ 是 $2$ 阶方阵，$BA$ 却是 $3$ 阶方阵。在 \exmref{7.1} 中，
+\[
+  \det(AB)=36,\qquad \det(BA)=0.
+\]
+两者不相等。
+
+错在哪里？\thmref{4.5} 的前提是 $A,B$ 都是同阶方阵，此时 $\det(AB)=\det A\det B$ 中的两个因子有定义。对 $A_{m\times n}$ 与 $B_{n\times m}$，乘积 $AB$ 与 $BA$ 的阶分别是 $m$ 与 $n$，并不是同一个行列式。正确的结论是 \thmref{7.2}：当 $n>m$ 时 $\det(BA)=0$；当 $n\le m$ 时，$\det(BA)$ 等于 $\binom{m}{n}$ 个“子式乘积”之和，不能只写成 $\det A\det B$。
+\end{warnbox}
+
+\section{最后一课：记号与去处}\label{sec:7-4}
+
+到这里，从排列到 Binet--Cauchy 公式的主线已经走完。最后要交代几件读书时容易造成误解的记号差异，以及下一步可以往哪里走。
+
+\begin{notebox}{本书记号与常见写法的对照}
+\begin{itemize}
+  \item 原书把矩阵称为“阵”，把 $n$ 阶方阵称为“$n$ 级阵”，把伴随矩阵称为“古伴”。本书分别写作“矩阵”“$n$ 阶方阵”“伴随矩阵”。
+  \item 原书用 $[A]_{i,j}$ 表示 $A$ 的第 $(i,j)$ 元。许多教材写 $a_{ij}$，这时 $a_{ij}$ 中的 $i,j$ 不是下标位置而是编号；若编号本身带下标，则写 $a_{i,j}$。本书两种写法都用：$[A]_{i,j}$ 更明确，$a_{ij}$ 更简洁。
+  \item $1\times n$ 矩阵常称为\textbf{行向量}，$m\times1$ 矩阵常称为\textbf{列向量}，两者合称向量。矩阵可以用方括号，也可以用圆括号括起；本书统一用方括号。
+  \item 零矩阵有时写 $O$，单位矩阵有时写 $E$、$I$ 或 $1$。本书写 $0$ 与 $I_n$，下标的 $n$ 在不会混淆时省略。
+  \item 有些作者写 $\det(A)$，有些写 $|A|$。若矩阵的元已经写出，就用两条竖线，例如 $\begin{vmatrix}a&b\\c&d\end{vmatrix}$。注意 $|A|$ 表示行列式的数，不是矩阵的绝对值。
+  \item $(i,j)$ 元的余子式 $M_{i,j}$ 是 $\det A(i|j)$；代数余子式 $C_{i,j}$ 或 $A_{i,j}$ 是 $(-1)^{i+j}M_{i,j}$。本书直接用子阵记号 $A(i|j)$ 与 $\det A(i|j)$，在 \defref{2.3}、\defref{4.6} 中已说明其含义。
+\end{itemize}
+\end{notebox}
+
+关于“行列式是否还有别的路可走”，答案集中在以下几个方向。它们不需要马上全部掌握，读者只要知道每一条路在解决什么问题即可。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{从消元法到线性代数。} 秩、行阶梯形、向量空间与线性映射是同一件事的几种说法。把 $A$ 看成映射 $x\mapsto Ax$，秩是像空间的维数；$AX=B$ 有解当且仅当 $B$ 落在像空间里。这是第 6 章结论的几何版本。
+  \item \textbf{从行列式到特征值。} 把 $\det(\lambda I-A)$ 看成 $\lambda$ 的多项式，它的根是特征值。行列式的多线性与交错性在这里会再次出现。
+  \item \textbf{从 Binet--Cauchy 到体积与 Pfaffian。} Binet--Cauchy 公式说明矩阵乘积的行列式可以按子式分解；它也是 Cauchy--Binet 恒等式、Cauchy 行列式、主子式与体积公式的入口。原书附录 C 还讨论了 Pfaffian（交错矩阵的“平方根行列式”）、经典伴随矩阵、非零行列式与秩等延伸主题，本书在附录 B 给出阅读地图。
+  \item \textbf{从计算到算法。} 对大的矩阵，按定义展开需要 $n!$ 项，不可行；行消元只需要大约 $O(n^3)$ 次运算。行列式理论给出“是什么”和“为什么”，消元法给出“怎样算”。两者配合，才是完整的线性代数训练。
+\end{enumerate}
+
+\begin{answerbox}{逐条回收章首三问}
+\textbf{1. 不同尺寸的乘积怎样用行列式？} 若 $A$ 是 $m\times n$、$B$ 是 $n\times m$，则 $BA$ 是 $n$ 阶方阵。$n>m$ 时 $\det(BA)=0$；$n\le m$ 时由 \thmref{7.2} 用 $\binom{m}{n}$ 项子式乘积之和计算。一般子式形式见 \thmref{7.5}。特别地，同阶方阵时回到 $\det(BA)=\det B\det A$。
+
+\medskip
+\textbf{2. 为什么可逆变换不改变秩？} 对任意 $k$，左乘可逆矩阵 $P$ 后，每个 $k$ 阶子式都是 $A$ 的 $k$ 阶子式的线性组合（\thmref{7.5}）。所以 $A$ 没有非零的 $r+1$ 阶子式时，$PA$ 也没有；反过来用 $P^{-1}$ 又得反向不等式。行变换是左乘初等可逆矩阵，列变换是右乘，因此都不改变秩。见 \thmref{7.7}。
+
+\medskip
+\textbf{3. 下一步读什么？常见记号有哪些差异？} 下一步可以读线性代数中的向量空间、线性映射、特征值，或原书附录 C 的 Pfaffian、经典伴随矩阵、秩等专题。记号差异主要是：阵/矩阵，古伴/伴随矩阵，$[A]_{i,j}$ 与 $a_{ij}$，$|A|$ 与 $\det A$，行/列向量，零矩阵与单位矩阵的不同字母。见本节的对照表与附录 B、C。
+\end{answerbox}
+
+\exerciseheading{7}
+
+\begin{enumerate}[label=\textbf{7.\arabic*},leftmargin=3.1em,itemsep=0.55em]
+  \item \label{ex:7.1} 设
+  \[
+    A=\begin{bmatrix}1&2&0\\0&1&1\end{bmatrix},\qquad
+    B=\begin{bmatrix}1&0\\0&1\\1&2\end{bmatrix}.
+  \]
+  计算 $AB$ 与 $BA$，并用 Binet--Cauchy 公式验证 $\det(AB)$。
+  \item \label{ex:7.2} 设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $n\times m$ 矩阵，且 $m>n$。证明 $\det(AB)=0$。
+  \item \label{ex:7.3} 计算分块矩阵的行列式
+  \[
+    \det\begin{bmatrix}
+      2&1&3&-1\\
+      0&3&0&4\\
+      0&0&1&-1\\
+      0&0&2&1
+    \end{bmatrix},
+  \]
+  并指出所用的公式。
+  \item \label{ex:7.4} 设
+  \[
+    M=\begin{bmatrix}1&2&3\\0&1&4\end{bmatrix},\qquad
+    N=\begin{bmatrix}1&0\\2&1\\0&1\end{bmatrix}.
+  \]
+  用一般 Cauchy--Binet 公式计算 $\det(MN)$，再直接计算 $\det(MN)$ 核对。
+  \item \label{ex:7.5} 设 $A$ 是 $m\times n$ 实矩阵。利用一般 Cauchy--Binet 公式证明：$\operatorname{rank}(A^{\mathrm T}A)=\operatorname{rank}A$。
+  \item \label{ex:7.6} 设
+  \[
+    A=\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}.
+  \]
+  用“所有 $2$ 阶子式的平方和”计算 $\det(A^{\mathrm T}A)$，并直接计算 $A^{\mathrm T}A$ 核对。
+\end{enumerate}
+
+\solutionheading{7}
+
+\solitem{7.1}
+先算乘积：
+\[
+  AB=\begin{bmatrix}1&2&0\\0&1&1\end{bmatrix}
+     \begin{bmatrix}1&0\\0&1\\1&2\end{bmatrix}
+    =\begin{bmatrix}1&2\\1&3\end{bmatrix},
+\]
+\[
+  BA=\begin{bmatrix}1&0\\0&1\\1&2\end{bmatrix}
+     \begin{bmatrix}1&2&0\\0&1&1\end{bmatrix}
+    =\begin{bmatrix}1&2&0\\0&1&1\\1&4&2\end{bmatrix}.
+\]
+所以 $\det(AB)=1\cdot3-2\cdot1=1$。另一方面，$BA$ 的三列中第三列等于第一列的两倍，所以 $\det(BA)=0$，与 \thmref{7.2}(1)（此时 $n=3>m=2$）一致。
+
+用 \thmref{7.2} 计算 $\det(AB)$ 时把 $AB$ 看成 $BA$ 的角色互换：$B$ 是 $3\times2$，$A$ 是 $2\times3$。$A$ 的三个 $2$ 阶子式为
+\[
+  \det A[\{1,2\},\{1,2\}]=\begin{vmatrix}1&2\\0&1\end{vmatrix}=1,
+\]
+\[
+  \det A[\{1,2\},\{1,3\}]=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1,
+\]
+\[
+  \det A[\{1,2\},\{2,3\}]=\begin{vmatrix}2&0\\1&1\end{vmatrix}=2.
+\]
+$B$ 对应的三个 $2$ 阶子式为
+\[
+  \det B[\{1,2\},\{1,2\}]=1,\qquad
+  \det B[\{1,3\},\{1,2\}]=\begin{vmatrix}1&0\\1&2\end{vmatrix}=2,
+\]
+\[
+  \det B[\{2,3\},\{1,2\}]=\begin{vmatrix}0&1\\1&2\end{vmatrix}=-1.
+\]
+于是
+\[
+  \det(AB)=1\cdot1+1\cdot2+2\cdot(-1)=1+2-2=1,
+\]
+与直接计算一致。
+
+\solitem{7.2}
+把 $A$ 看成“$m\times n$、其中 $m>n$”的矩阵，把 $B$ 看成“$n\times m$”的矩阵。要计算 $\det(AB)$，把 \thmref{7.2} 中的 $A,B$ 互换：令 $A'=B$（尺寸 $n\times m$），$B'=A$（尺寸 $m\times n$）。则 $B'A'=AB$，而 $A'$ 的“列数”为 $m$，$B'$ 的“行数”为 $m$；在 \thmref{7.2} 中对应 $n'=m$、$m'=n$。因为 $m>n$，即 $n'>m'$，由 \thmref{7.2}(1) 得
+\[
+  \det(AB)=\det(B'A')=0.
+\]
+直观上，$B$ 只有 $n$ 列，$AB$ 的每一列都是 $B$ 的列的线性组合，所以 $AB$ 至多有 $n$ 个独立列方向；而它有 $m>n$ 列，故行列式为零。
+
+\solitem{7.3}
+把矩阵按前两行、后两行分成
+\[
+  \begin{bmatrix}A&C\\0&D\end{bmatrix},
+\]
+其中
+\[
+  A=\begin{bmatrix}2&1\\0&3\end{bmatrix},\qquad
+  D=\begin{bmatrix}1&-1\\2&1\end{bmatrix},\qquad
+  C=\begin{bmatrix}3&-1\\0&4\end{bmatrix}.
+\]
+由 \corref{7.6}，
+\[
+  \det\begin{bmatrix}A&C\\0&D\end{bmatrix}=\det A\det D.
+\]
+计算
+\[
+  \det A=2\cdot3-1\cdot0=6,\qquad
+  \det D=1\cdot1-(-1)\cdot2=3.
+\]
+所以行列式等于 $6\cdot3=18$。
+
+\solitem{7.4}
+先直接计算：
+\[
+  MN=\begin{bmatrix}1&2&3\\0&1&4\end{bmatrix}
+      \begin{bmatrix}1&0\\2&1\\0&1\end{bmatrix}
+     =\begin{bmatrix}5&5\\2&5\end{bmatrix},
+\]
+所以 $\det(MN)=25-10=15$。
+
+用 \thmref{7.5}，这里 $r=2$，$p=3$，$I=\{1,2\}$，$J=\{1,2\}$。对每个 $K\subseteq\{1,2,3\}$，$|K|=2$，计算
+\[
+  K=\{1,2\}:\quad
+  \det M[\{1,2\},\{1,2\}]=\begin{vmatrix}1&2\\0&1\end{vmatrix}=1,
+  \quad
+  \det N[\{1,2\},\{1,2\}]=\begin{vmatrix}1&0\\2&1\end{vmatrix}=1;
+\]
+\[
+  K=\{1,3\}:\quad
+  \det M[\{1,2\},\{1,3\}]=\begin{vmatrix}1&3\\0&4\end{vmatrix}=4,
+  \quad
+  \det N[\{1,3\},\{1,2\}]=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1;
+\]
+\[
+  K=\{2,3\}:\quad
+  \det M[\{1,2\},\{2,3\}]=\begin{vmatrix}2&3\\1&4\end{vmatrix}=5,
+  \quad
+  \det N[\{2,3\},\{1,2\}]=\begin{vmatrix}2&1\\0&1\end{vmatrix}=2.
+\]
+于是
+\[
+  \det(MN)=1\cdot1+4\cdot1+5\cdot2=15,
+\]
+与直接计算一致。
+
+\solitem{7.5}
+先证 $\operatorname{rank}(A^{\mathrm T}A)\le\operatorname{rank}A$。设 $\operatorname{rank}A=r$。对 $A^{\mathrm T}A$ 的任意 $k$ 阶子式，取行集 $I$、列集 $J$，$|I|=|J|=k$。把 $A^{\mathrm T}$ 看成 $n\times m$、$A$ 看成 $m\times n$，用 \thmref{7.5}：
+\[
+  \det((A^{\mathrm T}A)[I,J])
+  =\sum_{\substack{K\subseteq\{1,\dots,m\}\\ |K|=k}}
+    \det(A^{\mathrm T}[I,K])\,\det(A[K,J]).
+\]
+而 $\det(A^{\mathrm T}[I,K])=\det(A[K,I])$。取 $k=r+1$，$A$ 的所有 $r+1$ 阶子式为零，所以 $A^{\mathrm T}A$ 的所有 $r+1$ 阶子式为零，故 $\operatorname{rank}(A^{\mathrm T}A)\le r=\operatorname{rank}A$。
+
+再证 $\operatorname{rank}(A^{\mathrm T}A)\ge\operatorname{rank}A$。因为 $\operatorname{rank}A=r$，$A$ 有一个非零的 $r$ 阶子式 $\det A[K_0,J_0]\ne0$。考虑 $A^{\mathrm T}A$ 的行集 $J_0$、列集 $J_0$ 所成的 $r$ 阶子式。仍由 \thmref{7.5}，
+\[
+  \det((A^{\mathrm T}A)[J_0,J_0])
+  =\sum_{\substack{K\subseteq\{1,\dots,m\}\\ |K|=r}}
+    \det(A^{\mathrm T}[J_0,K])\,\det(A[K,J_0])
+  =\sum_{K} \bigl(\det A[K,J_0]\bigr)^2.
+\]
+这里用了实数平方非负。当 $K=K_0$ 时，$\det A[K_0,J_0]\ne0$，所以平方数为正；其余各项都是非负实数。因此这个和严格大于 $0$，从而 $A^{\mathrm T}A$ 有一个非零的 $r$ 阶子式，$\operatorname{rank}(A^{\mathrm T}A)\ge r$。合起来得 $\operatorname{rank}(A^{\mathrm T}A)=\operatorname{rank}A$。
+
+\solitem{7.6}
+$A$ 的三个 $2$ 阶子式为
+\[
+  \begin{vmatrix}1&1\\1&2\end{vmatrix}=1,\qquad
+  \begin{vmatrix}1&1\\1&3\end{vmatrix}=2,\qquad
+  \begin{vmatrix}1&2\\1&3\end{vmatrix}=1.
+\]
+由 \thmref{7.5} 取 $M=A^{\mathrm T}$、$N=A$、$r=2$，$A^{\mathrm T}A$ 的行列式等于这些子式的平方和：
+\[
+  \det(A^{\mathrm T}A)=1^2+2^2+1^2=1+4+1=6.
+\]
+直接计算：
+\[
+  A^{\mathrm T}A
+  =\begin{bmatrix}1&1&1\\1&2&3\end{bmatrix}
+   \begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}
+  =\begin{bmatrix}3&6\\6&14\end{bmatrix},
+\]
+\[
+  \det(A^{\mathrm T}A)=3\cdot14-6\cdot6=42-36=6.
+\]
+两者一致。
