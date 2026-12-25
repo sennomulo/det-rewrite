@@ -53,7 +53,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ### 娱乐项目声明
 
-本项目**纯属娱乐项目，由 deepseek v4.1 flash-1214 编写**。它不是官方版本，也不承诺任何教学、出版或法律上的适用性；如需系统学习线性代数，请以正规教材和任课教师的课程为准。
+本项目纯属娱乐项目，由 deepseek v4.1 flash-1214 编写。它不是官方版本，也不承诺任何教学、出版或法律上的适用性；如需系统学习线性代数，请以正规教材和任课教师的课程为准。
 
 ---
 
@@ -102,7 +102,7 @@ The result is an A4 PDF.
 
 ### For-fun statement
 
-**This project is purely a for-fun project, written by deepseek v4.1 flash-1214.** It is not an official edition and comes with no warranty of suitability for teaching, publishing, or any legal purpose. For a systematic course in linear algebra, please rely on a proper textbook and your instructor.
+This project is purely a for-fun project, written by deepseek v4.1 flash-1214. It is not an official edition and comes with no warranty of suitability for teaching, publishing, or any legal purpose. For a systematic course in linear algebra, please rely on a proper textbook and your instructor.
 
 ---
 
@@ -151,4 +151,4 @@ La rezulto estas A4-formata PDF.
 
 ### Pro-amuza deklaro
 
-**Ĉi tiu projekto estas tute amuza projekto, verkita de deepseek v4.1 flash-1214.** Ĝi ne estas oficiala eldono kaj ne donas garantion pri taŭgeco por instruado, eldonado aŭ iu ajn jura celo. Por sistema studo de lineara algebro, bonvolu fidi je taŭga lernolibro kaj via instruisto.
+Ĉi tiu projekto estas tute amuza projekto, verkita de deepseek v4.1 flash-1214. Ĝi ne estas oficiala eldono kaj ne donas garantion pri taŭgeco por instruado, eldonado aŭ iu ajn jura celo. Por sistema studo de lineara algebro, bonvolu fidi je taŭga lernolibro kaj via instruisto.
