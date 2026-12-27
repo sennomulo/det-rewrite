@@ -2,7 +2,7 @@
 
 ## Original work / 原书
 
-- **Title / 书名**: *行列式入门* (*Determinanto* / *An Introduction to Determinants*)
+- **Title / 书名**: *行列式入门* (*Enkonduko al Determinantoj* / *An Introduction to Determinants*)
 - **Author / 作者**: Determinantulo
 - **Repository / 仓库**: <https://github.com/septsea/det>
 - **Source commit / 底本提交**: `b582eceadb58da636cbd3d85b37e2d270fd48e5c` (2025-06-28, `007-B (minor revision)`)
